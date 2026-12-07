@@ -508,19 +508,9 @@
         "type": "DateTime!"
       },
       {
-        "description": "The timezone to generate the schedule in. Defaults to the tenant's timezone when omitted.",
-        "name": "timezone",
-        "type": "String"
-      },
-      {
-        "description": "The number of occurrences to generate. Mutually exclusive with isInfinite.",
-        "name": "count",
-        "type": "Int"
-      },
-      {
-        "description": "Whether the schedule should recur indefinitely. Mutually exclusive with count.",
-        "name": "isInfinite",
-        "type": "Boolean"
+        "description": "The schedule's recurrence configuration. Mutually exclusive with the deprecated timezone, count and isInfinite fields.",
+        "name": "recurrence",
+        "type": "ScheduleRecurrenceInput"
       }
     ],
     "name": "AddScheduleToTechnicianInput"
@@ -3559,7 +3549,7 @@
         "type": "AreaType!"
       },
       {
-        "description": "The area identifiers for the coverage area.",
+        "description": "The area identifiers for the coverage area. GEOFENCE and ADDRESS areas accept either a GlobalID or a UUID.",
         "name": "areaIds",
         "type": "[String!]!"
       },
@@ -4777,6 +4767,11 @@
         "description": "The date of the payment if it was created at a different date than now.",
         "name": "paymentDateTime",
         "type": "DateTime"
+      },
+      {
+        "description": "The payment's origin: how the customer submitted it. Omit it or send null when no PaymentOrigin value applies.",
+        "name": "origin",
+        "type": "PaymentOrigin"
       }
     ],
     "name": "CreatePaymentInput"
@@ -5102,6 +5097,11 @@
       {
         "description": "Whether to create the project template's (project type's) ticket definitions as tickets on the project. Only applies together with templateId. Defaults to false.",
         "name": "createTemplateTickets",
+        "type": "Boolean"
+      },
+      {
+        "description": "Whether to create the project template's (project type's) work order definitions as work orders on the project. Only applies together with templateId. Defaults to false.",
+        "name": "createTemplateWorkOrders",
         "type": "Boolean"
       }
     ],
@@ -7382,7 +7382,7 @@
         "type": "GlobalID!"
       },
       {
-        "description": "The field input data.",
+        "description": "The field input data. For a drop-down list field, send the option's ID (GlobalID or UUID) or its exact label.",
         "name": "data",
         "type": "String!"
       }
@@ -8677,19 +8677,9 @@
         "type": "DateTime!"
       },
       {
-        "description": "The timezone to generate the preview in. Defaults to the tenant's timezone when omitted.",
-        "name": "timezone",
-        "type": "String"
-      },
-      {
-        "description": "The number of occurrences to generate. Mutually exclusive with isInfinite.",
-        "name": "count",
-        "type": "Int"
-      },
-      {
-        "description": "Whether the preview should recur indefinitely. Mutually exclusive with count.",
-        "name": "isInfinite",
-        "type": "Boolean"
+        "description": "The preview's recurrence configuration. Mutually exclusive with the deprecated timezone, count and isInfinite fields.",
+        "name": "recurrence",
+        "type": "ScheduleRecurrenceInput"
       }
     ],
     "name": "PreviewScheduleForScheduleTemplateIdInput"
@@ -9399,6 +9389,27 @@
       }
     ],
     "name": "RoleOrderBy"
+  },
+  {
+    "description": "The schedule's recurrence configuration.",
+    "fields": [
+      {
+        "description": "The schedule's recurrence count. The number of occurrences to generate. Mutually exclusive with isInfinite.",
+        "name": "count",
+        "type": "Int"
+      },
+      {
+        "description": "The schedule's recurrence infinite flag. Set to true for a schedule that recurs indefinitely. Mutually exclusive with count.",
+        "name": "isInfinite",
+        "type": "Boolean"
+      },
+      {
+        "description": "The schedule's recurrence timezone. The IANA timezone to generate the schedule in, such as America/Toronto. When omitted, the timezone in the request's x-timezone header is used, or UTC if that header is not set.",
+        "name": "timezone",
+        "type": "String"
+      }
+    ],
+    "name": "ScheduleRecurrenceInput"
   },
   {
     "description": "The input required to send a communication.",
@@ -11646,7 +11657,7 @@
         "type": "String!"
       },
       {
-        "description": "The area identifiers for the coverage area.",
+        "description": "The area identifiers for the coverage area. GEOFENCE and ADDRESS areas accept either a GlobalID or a UUID.",
         "name": "areaIds",
         "type": "[String!]!"
       },
@@ -12125,7 +12136,7 @@
         "type": "GlobalID!"
       },
       {
-        "description": "The field's updated data.",
+        "description": "The field's updated data. For a drop-down list field, send the option's ID (GlobalID or UUID) or its exact label.",
         "name": "data",
         "type": "String!"
       }
@@ -14995,6 +15006,11 @@
         "description": "Filter by key containing the given string.",
         "name": "contains",
         "type": "String"
+      },
+      {
+        "description": "Filter by key equal to the given string, case-sensitive.",
+        "name": "equals",
+        "type": "String"
       }
     ],
     "name": "WorkflowSecretKeyStringFilter"
@@ -15086,6 +15102,11 @@
       {
         "description": "Filter by key containing the given string.",
         "name": "contains",
+        "type": "String"
+      },
+      {
+        "description": "Filter by key equal to the given string, case-sensitive.",
+        "name": "equals",
         "type": "String"
       }
     ],
