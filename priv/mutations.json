@@ -1491,7 +1491,7 @@
       }
     ],
     "deprecationReason": null,
-    "description": "Cancel and duplicate a work order with a new work type.",
+    "description": "Cancel and duplicate a work order with a new work type. A technician may only do so on a work order they are assigned to; a caller allowed to edit work orders may do so on any.",
     "isDeprecated": false,
     "name": "cancelAndDuplicateWorkOrderWithWorkType",
     "type": {
@@ -4489,7 +4489,7 @@
       }
     ],
     "deprecationReason": null,
-    "description": "End a technician's shift.",
+    "description": "End a technician's shift. Only the technician themself, or a caller allowed to edit technicians, may end this technician's shift.",
     "isDeprecated": false,
     "name": "endTechnicianShift",
     "type": {
@@ -5225,7 +5225,7 @@
       }
     ],
     "deprecationReason": null,
-    "description": "Start a technician's shift.",
+    "description": "Start a technician's shift. Only the technician themself, or a caller allowed to edit technicians, may start this technician's shift.",
     "isDeprecated": false,
     "name": "startTechnicianShift",
     "type": {
