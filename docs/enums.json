@@ -285,7 +285,15 @@
         "name": "UNKNOWN_FIELD_FOR_MODEL"
       },
       {
-        "description": "The field is a drop-down list, but the provided value is not one of the allowed options.",
+        "description": "The item's fields are invalid, for example the same field is provided more than once.",
+        "name": "INVALID_FIELDS"
+      },
+      {
+        "description": "The field's data is not a valid URL.",
+        "name": "INVALID_URL"
+      },
+      {
+        "description": "The field is a drop-down list, but the provided value is not one of its options, or its label is shared by several options.",
         "name": "INVALID_VALUE_FOR_DROPDOWN"
       }
     ]
@@ -371,12 +379,30 @@
         "name": "SCHEDULE_INVALID_START_DATE"
       },
       {
+        "description": "The timezone in the request's x-timezone header, used when the input omits one, is not a supported IANA timezone.",
+        "name": "SCHEDULE_INVALID_TIMEZONE"
+      },
+      {
         "description": "The schedule template could not be found.",
         "name": "SCHEDULE_TEMPLATE_NOT_FOUND"
       },
       {
         "description": "The technician could not be found.",
         "name": "TECHNICIAN_NOT_FOUND"
+      }
+    ]
+  },
+  {
+    "description": "Represents where a geo address's coordinates came from.",
+    "name": "AddressCoordinatesSource",
+    "values": [
+      {
+        "description": "The coordinates were set by hand, for example by dragging the pin or typing them.",
+        "name": "MANUAL"
+      },
+      {
+        "description": "The coordinates came from a geocoder.",
+        "name": "GEOCODED"
       }
     ]
   },
@@ -1308,7 +1334,7 @@
         "name": "CANNOT_PROVIDE_BOTH_DISCOUNTED_PRICE_AND_PRICE_OVERRIDE"
       },
       {
-        "description": "Cannot provide both discountedPriceStrategy and priceOverrideStrategy. Use discountedPriceStrategy instead.",
+        "description": "Cannot provide both discountedPriceStrategy and priceOverrideStrategy. Use priceOverrideStrategy instead.",
         "name": "CANNOT_PROVIDE_BOTH_DISCOUNTED_PRICE_STRATEGY_AND_PRICE_OVERRIDE_STRATEGY"
       },
       {
@@ -1344,8 +1370,16 @@
         "name": "DID_ACCOUNT_MISMATCH"
       },
       {
+        "description": "Cannot assign DIDs to a subscription that is not a voice plan.",
+        "name": "CANNOT_ASSIGN_DIDS_TO_NON_VOICE_SUBSCRIPTION"
+      },
+      {
         "description": "Failed to create override product version.",
         "name": "OVERRIDE_PRODUCT_VERSION_CREATION_FAILED"
+      },
+      {
+        "description": "This action cannot be made because a billing cycle anchor is present on the subscription.",
+        "name": "BILLING_CYCLE_ANCHOR_PRESENT"
       }
     ]
   },
@@ -2039,6 +2073,10 @@
       {
         "description": "The technician does not have the required work types to perform the work order.",
         "name": "TECHNICIAN_UNABLE_TO_PERFORM_WORK_ORDER"
+      },
+      {
+        "description": "The caller is not assigned to the work order, or has no technician profile, and is not allowed to edit every work order.",
+        "name": "WORK_ORDER_NOT_ASSIGNED_TO_TECHNICIAN"
       }
     ]
   },
@@ -3621,7 +3659,15 @@
         "name": "UNKNOWN_FIELD_FOR_MODEL"
       },
       {
-        "description": "The field is a drop-down list, but the provided value is not one of the allowed options.",
+        "description": "The item's fields are invalid, for example the same field is provided more than once.",
+        "name": "INVALID_FIELDS"
+      },
+      {
+        "description": "The field's data is not a valid URL.",
+        "name": "INVALID_URL"
+      },
+      {
+        "description": "The field is a drop-down list, but the provided value is not one of its options, or its label is shared by several options.",
         "name": "INVALID_VALUE_FOR_DROPDOWN"
       }
     ]
@@ -3661,6 +3707,10 @@
       {
         "description": "The category name cannot be empty.",
         "name": "CATEGORY_NAME_EMPTY"
+      },
+      {
+        "description": "A dropdown value is repeated, ignoring its surrounding spaces.",
+        "name": "DUPLICATE_DROPDOWN_VALUE"
       },
       {
         "description": "Field name must be unique.",
@@ -3711,6 +3761,10 @@
       {
         "description": "A dropdown field must have values.",
         "name": "DROPDOWN_FIELD_WITHOUT_VALUES"
+      },
+      {
+        "description": "A dropdown value is repeated, ignoring its surrounding spaces.",
+        "name": "DUPLICATE_DROPDOWN_VALUE"
       },
       {
         "description": "A SECRET field cannot be the main identifier.",
@@ -3937,6 +3991,10 @@
       {
         "description": "The payment method type ${paymentMethodType} is restricted for this entity.",
         "name": "PAYMENT_METHOD_TYPE_RESTRICTED"
+      },
+      {
+        "description": "Only the customer can add a credit card or bank account, from the client portal or at checkout.",
+        "name": "SELF_SERVICE_PAYMENT_METHOD_ENTRY_ONLY"
       }
     ]
   },
@@ -4285,20 +4343,32 @@
         "name": "TICKET_TEMPLATE_DEFINITION_DUPLICATE"
       },
       {
+        "description": "Duplicate work order definition.",
+        "name": "WORK_ORDER_DEFINITION_DUPLICATE"
+      },
+      {
         "description": "A step was sent together with ticketTemplateDefinitionIds.",
         "name": "PROJECT_TEMPLATE_STEPS_AND_TICKET_DEFINITIONS_BOTH_PROVIDED"
+      },
+      {
+        "description": "A step was sent together with workOrderDefinitionIds.",
+        "name": "PROJECT_TEMPLATE_STEPS_AND_WORK_ORDER_DEFINITIONS_BOTH_PROVIDED"
       },
       {
         "description": "A step has no name.",
         "name": "PROJECT_TEMPLATE_STEP_NAME_REQUIRED"
       },
       {
-        "description": "A step has no ticket template definitions.",
+        "description": "A step has no ticket template definitions and no work order definitions.",
         "name": "PROJECT_TEMPLATE_STEP_EMPTY"
       },
       {
-        "description": "There are more than 50 steps, or more than 100 ticket template definitions in a step.",
+        "description": "There are more than 50 steps, or more than 100 ticket template definitions and work order definitions together in a step.",
         "name": "PROJECT_TEMPLATE_STEP_LIMIT_EXCEEDED"
+      },
+      {
+        "description": "There are more than 100 work order definitions in workOrderDefinitionIds.",
+        "name": "PROJECT_TEMPLATE_WORK_ORDER_DEFINITION_LIMIT_EXCEEDED"
       }
     ]
   },
@@ -6172,6 +6242,10 @@
     "name": "MoveConsumablesErrorCode",
     "values": [
       {
+        "description": "The destination location or zone does not exist or is deleted.",
+        "name": "INVENTORY_DESTINATION_NOT_FOUND"
+      },
+      {
         "description": "The quantity available at the source assignation is lower than the requested quantity.",
         "name": "INVENTORY_INSUFFICIENT_QUANTITY"
       },
@@ -6205,6 +6279,10 @@
     "description": "The moveNonSerializedItems mutation's expected error codes.",
     "name": "MoveNonSerializedItemsErrorCode",
     "values": [
+      {
+        "description": "The destination location or zone does not exist or is deleted.",
+        "name": "INVENTORY_DESTINATION_NOT_FOUND"
+      },
       {
         "description": "The quantity available at the source assignation is lower than the requested quantity.",
         "name": "INVENTORY_INSUFFICIENT_QUANTITY"
@@ -6752,6 +6830,16 @@
     ]
   },
   {
+    "description": "How the customer submitted a payment.",
+    "name": "PaymentOrigin",
+    "values": [
+      {
+        "description": "The customer paid through an interactive voice response (IVR) phone system.",
+        "name": "IVR"
+      }
+    ]
+  },
+  {
     "description": "The payment statuses.",
     "name": "PaymentStatus",
     "values": [
@@ -7156,15 +7244,15 @@
     "name": "ProjectStepItemSkippedReason",
     "values": [
       {
-        "description": "The ticket template definition was deleted before the step opened, so no ticket was created from it.",
+        "description": "The ticket template definition or work order definition was deleted before the step opened, so no ticket or work order was created from it.",
         "name": "DEFINITION_DELETED"
       },
       {
-        "description": "The ticket template definition has no title, description or priority, so no ticket was created from it.",
+        "description": "The ticket template definition has no title, description or priority, or the work order definition's work type was deleted, so no ticket or work order was created from it.",
         "name": "DEFINITION_INVALID"
       },
       {
-        "description": "The ticket was moved out of the project or deleted. A ticket added back afterwards is in no step.",
+        "description": "The ticket or work order was moved out of the project, deleted, archived or unlinked. A ticket added back afterwards is in no step.",
         "name": "REMOVED"
       }
     ]
@@ -7174,15 +7262,15 @@
     "name": "ProjectStepStatus",
     "values": [
       {
-        "description": "The step hasn't opened yet. Its tickets don't exist yet.",
+        "description": "The step hasn't opened yet. Its tickets and work orders don't exist yet.",
         "name": "PENDING"
       },
       {
-        "description": "The current step. Its tickets were requested when it opened.",
+        "description": "The current step. Its tickets and work orders were requested when it opened.",
         "name": "OPEN"
       },
       {
-        "description": "Every ticket of the step was closed.",
+        "description": "Every ticket and work order of the step was closed.",
         "name": "COMPLETED"
       }
     ]
@@ -8152,6 +8240,20 @@
       {
         "description": "Order technician teams by their name.",
         "name": "NAME"
+      }
+    ]
+  },
+  {
+    "description": "Where a ticket attachment's capture time comes from.",
+    "name": "TicketAttachmentCapturedAtSource",
+    "values": [
+      {
+        "description": "The camera's clock, with no timezone.",
+        "name": "CAMERA"
+      },
+      {
+        "description": "The GPS fix, in UTC.",
+        "name": "GPS"
       }
     ]
   },
@@ -9820,8 +9922,24 @@
         "name": "INVALID_TYPE"
       },
       {
+        "description": "The data is not a valid URL.",
+        "name": "INVALID_URL"
+      },
+      {
+        "description": "The field is a drop-down list, but the provided value is not one of its options, or its label is shared by several options.",
+        "name": "INVALID_VALUE_FOR_DROPDOWN"
+      },
+      {
         "description": "The fields provided are missing a required field.",
         "name": "MISSING_REQUIRED_FIELD"
+      },
+      {
+        "description": "The item's fields are invalid, for example the same field is provided more than once.",
+        "name": "INVALID_FIELDS"
+      },
+      {
+        "description": "The field's data is the masked secret placeholder and cannot be stored.",
+        "name": "SECRET_FIELD_MASKED_VALUE"
       },
       {
         "description": "The data provided does not match the field's regex.",

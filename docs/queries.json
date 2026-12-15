@@ -400,7 +400,7 @@
         "type": "String"
       },
       {
-        "description": "Filters to apply to the query",
+        "description": "Filters to apply to the query.",
         "name": "filters",
         "type": "ArchivedInventoryRolesQueryFilters"
       }
@@ -537,7 +537,7 @@
         "type": "[BillingSubscriptionsOrderBy!]"
       }
     ],
-    "description": "Query a paginated list of billing subscriptions. The arguments 'first' and 'last' are mutually exclusive; only one of them can be set at a time. The same applies to 'after' and 'before'.",
+    "description": "Query a paginated list of billing subscriptions. The arguments 'first' and 'last' are mutually exclusive; only one of them can be set at a time. The same applies to 'after' and 'before'.\n\n**Note: Selecting `totalCount` on this field adds 1000 to the query's rate limit cost.**",
     "name": "billingSubscriptions",
     "type": "BillingSubscriptionConnection!"
   },
@@ -1366,7 +1366,7 @@
         "type": "String"
       },
       {
-        "description": "Filters to apply to the query",
+        "description": "Filters to apply to the query.",
         "name": "filters",
         "type": "InventoryRolesQueryFilters"
       }
@@ -1415,7 +1415,7 @@
         "type": "InvoicesFilter"
       }
     ],
-    "description": "Query a paginated list of billing invoices. The arguments 'first' and 'last' are mutually exclusive; only one of them can be set at a time. The same applies to 'after' and 'before'.",
+    "description": "Query a paginated list of billing invoices. The arguments 'first' and 'last' are mutually exclusive; only one of them can be set at a time. The same applies to 'after' and 'before'.\n\n**Note: Selecting `totalCount` on this field adds 1000 to the query's rate limit cost.**",
     "name": "invoices",
     "type": "InvoiceConnection!"
   },
@@ -1442,7 +1442,7 @@
         "type": "String"
       },
       {
-        "description": "Filters to apply to the query",
+        "description": "Filters to apply to the query.",
         "name": "filters",
         "type": "ManufacturersQueryFilters"
       }
@@ -1823,7 +1823,7 @@
         "type": "PaymentMethodsFilter"
       }
     ],
-    "description": "Query a paginated list of payment methods. The arguments 'first' and 'last' are mutually exclusive; only one of them can be set at a time. The same applies to 'after' and 'before'.",
+    "description": "Query a paginated list of payment methods. The arguments 'first' and 'last' are mutually exclusive; only one of them can be set at a time. The same applies to 'after' and 'before'.\n\n**Note: Selecting `totalCount` on this field adds 1000 to the query's rate limit cost.**",
     "name": "paymentMethods",
     "type": "PaymentMethodConnection!"
   },
@@ -2917,7 +2917,7 @@
         "type": "UsageRecordsFilter"
       }
     ],
-    "description": "Query a paginated list of usage records. The arguments 'first' and 'last' are mutually exclusive; only one of them can be set at a time. The same applies to 'after' and 'before'.",
+    "description": "Query a paginated list of usage records. The arguments 'first' and 'last' are mutually exclusive; only one of them can be set at a time. The same applies to 'after' and 'before'.\n\n**Note: Selecting `totalCount` on this field adds 1000 to the query's rate limit cost.**",
     "name": "usageRecords",
     "type": "UsageRecordConnection!"
   },

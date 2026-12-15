@@ -877,7 +877,7 @@
       },
       {
         "defaultValue": null,
-        "description": "Filters to apply to the query",
+        "description": "Filters to apply to the query.",
         "name": "filters",
         "type": {
           "kind": "INPUT_OBJECT",
@@ -1205,7 +1205,7 @@
       }
     ],
     "deprecationReason": null,
-    "description": "Query a paginated list of billing subscriptions. The arguments 'first' and 'last' are mutually exclusive; only one of them can be set at a time. The same applies to 'after' and 'before'.",
+    "description": "Query a paginated list of billing subscriptions. The arguments 'first' and 'last' are mutually exclusive; only one of them can be set at a time. The same applies to 'after' and 'before'.\n\n**Note: Selecting `totalCount` on this field adds 1000 to the query's rate limit cost.**",
     "isDeprecated": false,
     "name": "billingSubscriptions",
     "type": {
@@ -3074,7 +3074,7 @@
       },
       {
         "defaultValue": null,
-        "description": "Filters to apply to the query",
+        "description": "Filters to apply to the query.",
         "name": "filters",
         "type": {
           "kind": "INPUT_OBJECT",
@@ -3178,7 +3178,7 @@
       }
     ],
     "deprecationReason": null,
-    "description": "Query a paginated list of billing invoices. The arguments 'first' and 'last' are mutually exclusive; only one of them can be set at a time. The same applies to 'after' and 'before'.",
+    "description": "Query a paginated list of billing invoices. The arguments 'first' and 'last' are mutually exclusive; only one of them can be set at a time. The same applies to 'after' and 'before'.\n\n**Note: Selecting `totalCount` on this field adds 1000 to the query's rate limit cost.**",
     "isDeprecated": false,
     "name": "invoices",
     "type": {
@@ -3235,7 +3235,7 @@
       },
       {
         "defaultValue": null,
-        "description": "Filters to apply to the query",
+        "description": "Filters to apply to the query.",
         "name": "filters",
         "type": {
           "kind": "INPUT_OBJECT",
@@ -4084,7 +4084,7 @@
       }
     ],
     "deprecationReason": null,
-    "description": "Query a paginated list of payment methods. The arguments 'first' and 'last' are mutually exclusive; only one of them can be set at a time. The same applies to 'after' and 'before'.",
+    "description": "Query a paginated list of payment methods. The arguments 'first' and 'last' are mutually exclusive; only one of them can be set at a time. The same applies to 'after' and 'before'.\n\n**Note: Selecting `totalCount` on this field adds 1000 to the query's rate limit cost.**",
     "isDeprecated": false,
     "name": "paymentMethods",
     "type": {
@@ -6605,7 +6605,7 @@
       }
     ],
     "deprecationReason": null,
-    "description": "Query a paginated list of usage records. The arguments 'first' and 'last' are mutually exclusive; only one of them can be set at a time. The same applies to 'after' and 'before'.",
+    "description": "Query a paginated list of usage records. The arguments 'first' and 'last' are mutually exclusive; only one of them can be set at a time. The same applies to 'after' and 'before'.\n\n**Note: Selecting `totalCount` on this field adds 1000 to the query's rate limit cost.**",
     "isDeprecated": false,
     "name": "usageRecords",
     "type": {

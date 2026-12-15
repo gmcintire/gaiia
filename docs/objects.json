@@ -3994,7 +3994,7 @@
         "type": "PageInfo!"
       },
       {
-        "description": "Total count of  balance records.",
+        "description": "Total count of  balance records.\n\n**Note: Selecting this field adds 100 to the query's rate limit cost, unless the field that returns this connection sets another cost.**",
         "name": "totalCount",
         "type": "Int!"
       }
@@ -4127,7 +4127,7 @@
         "type": "String"
       },
       {
-        "description": "The billable entity settings' number of days to become past due.",
+        "description": "The billable entity settings' number of days from the invoice date to the due date.",
         "name": "numberOfDaysToBecomePastDue",
         "type": "Int!"
       },
@@ -4478,7 +4478,7 @@
         "type": "PageInfo!"
       },
       {
-        "description": "Total count of subscriptions.",
+        "description": "Total count of subscriptions.\n\n**Note: Selecting this field adds 100 to the query's rate limit cost, unless the field that returns this connection sets another cost.**",
         "name": "totalCount",
         "type": "Int!"
       }
@@ -4571,7 +4571,7 @@
         "type": "PageInfo!"
       },
       {
-        "description": "Total count of billing thresholds.",
+        "description": "Total count of billing thresholds.\n\n**Note: Selecting this field adds 100 to the query's rate limit cost, unless the field that returns this connection sets another cost.**",
         "name": "totalCount",
         "type": "Int!"
       }
@@ -9108,7 +9108,7 @@
         "type": "PageInfo!"
       },
       {
-        "description": "Total count of credits.",
+        "description": "Total count of credits.\n\n**Note: Selecting this field adds 100 to the query's rate limit cost, unless the field that returns this connection sets another cost.**",
         "name": "totalCount",
         "type": "Int!"
       }
@@ -10445,7 +10445,7 @@
         "type": "PageInfo!"
       },
       {
-        "description": "Total count of debits.",
+        "description": "Total count of debits.\n\n**Note: Selecting this field adds 100 to the query's rate limit cost, unless the field that returns this connection sets another cost.**",
         "name": "totalCount",
         "type": "Int!"
       }
@@ -11021,7 +11021,7 @@
         "type": "PageInfo!"
       },
       {
-        "description": "Total count of discounts.",
+        "description": "Total count of discounts.\n\n**Note: Selecting this field adds 100 to the query's rate limit cost, unless the field that returns this connection sets another cost.**",
         "name": "totalCount",
         "type": "Int!"
       }
@@ -12153,6 +12153,11 @@
         "description": "The geo address's longitude.",
         "name": "longitude",
         "type": "Float"
+      },
+      {
+        "description": "Where the geo address's coordinates came from. Null means unknown.",
+        "name": "coordinatesSource",
+        "type": "AddressCoordinatesSource"
       },
       {
         "description": "The geo address's building name.",
@@ -15483,7 +15488,7 @@
         "type": "PageInfo!"
       },
       {
-        "description": "Total count of invoices.",
+        "description": "Total count of invoices.\n\n**Note: Selecting this field adds 100 to the query's rate limit cost, unless the field that returns this connection sets another cost.**",
         "name": "totalCount",
         "type": "Int!"
       }
@@ -19184,7 +19189,7 @@
             "type": "CancelAndDuplicateWorkOrderWithWorkTypeInput!"
           }
         ],
-        "description": "Cancel and duplicate a work order with a new work type.",
+        "description": "Cancel and duplicate a work order with a new work type. A technician may only do so on a work order they are assigned to; a caller allowed to edit work orders may do so on any.",
         "name": "cancelAndDuplicateWorkOrderWithWorkType",
         "type": "CancelAndDuplicateWorkOrderWithWorkTypeResult!"
       },
@@ -19256,7 +19261,7 @@
             "type": "EndTechnicianShiftInput!"
           }
         ],
-        "description": "End a technician's shift.",
+        "description": "End a technician's shift. Only the technician themself, or a caller allowed to edit technicians, may end this technician's shift.",
         "name": "endTechnicianShift",
         "type": "EndTechnicianShiftResult!"
       },
@@ -19268,7 +19273,7 @@
             "type": "StartTechnicianShiftInput!"
           }
         ],
-        "description": "Start a technician's shift.",
+        "description": "Start a technician's shift. Only the technician themself, or a caller allowed to edit technicians, may start this technician's shift.",
         "name": "startTechnicianShift",
         "type": "StartTechnicianShiftResult!"
       },
@@ -20723,6 +20728,11 @@
         "type": "String"
       },
       {
+        "description": "The address's identifier.",
+        "name": "addressId",
+        "type": "String"
+      },
+      {
         "description": "The first line of the address.",
         "name": "line1",
         "type": "String!"
@@ -21526,7 +21536,7 @@
         "type": "PageInfo!"
       },
       {
-        "description": "Total count of payments.",
+        "description": "Total count of payments.\n\n**Note: Selecting this field adds 100 to the query's rate limit cost, unless the field that returns this connection sets another cost.**",
         "name": "totalCount",
         "type": "Int!"
       }
@@ -21655,7 +21665,7 @@
         "type": "PageInfo!"
       },
       {
-        "description": "Total count of payment methods.",
+        "description": "Total count of payment methods.\n\n**Note: Selecting this field adds 100 to the query's rate limit cost, unless the field that returns this connection sets another cost.**",
         "name": "totalCount",
         "type": "Int!"
       }
@@ -22964,7 +22974,7 @@
     "name": "ProjectFormValue"
   },
   {
-    "description": "A step of a project, copied from its project template when the project was created. A step's tickets are created when it opens, once every ticket of the previous step is closed.",
+    "description": "A step of a project, copied from its project template when the project was created. A step's tickets and work orders are created when it opens, once every ticket and work order of the previous step is closed.",
     "fields": [
       {
         "description": "Unique ID.",
@@ -22987,17 +22997,17 @@
         "type": "ProjectStepStatus!"
       },
       {
-        "description": "When the step opened and its tickets were requested.",
+        "description": "When the step opened and its tickets and work orders were requested.",
         "name": "openedAt",
         "type": "DateTime"
       },
       {
-        "description": "When every ticket of the step was closed.",
+        "description": "When every ticket and work order of the step was closed.",
         "name": "completedAt",
         "type": "DateTime"
       },
       {
-        "description": "The step's tickets, created or still to be created, in order.",
+        "description": "The step's tickets and work orders, created or still to be created, in order.",
         "name": "items",
         "type": "[ProjectStepItem!]!"
       }
@@ -23005,7 +23015,7 @@
     "name": "ProjectStep"
   },
   {
-    "description": "A ticket of the project template that a project step waits for, created or still to be created. Tickets added to the project by hand are in no step.",
+    "description": "A ticket or work order of the project template that a project step waits for, created or still to be created. Tickets added to the project by hand are in no step.",
     "fields": [
       {
         "description": "Unique ID.",
@@ -23013,17 +23023,27 @@
         "type": "GlobalID!"
       },
       {
-        "description": "The ticket. Null until it's created, or when no ticket was created from the definition.",
+        "description": "The ticket. Null until it's created, when no ticket was created from the definition, or for a work order item.",
         "name": "ticket",
         "type": "Ticket"
       },
       {
-        "description": "The ticket template definition the ticket is created from. Null once the definition is deleted.",
+        "description": "The ticket template definition the ticket is created from. Null once the definition is deleted, or for a work order item.",
         "name": "ticketTemplateDefinition",
         "type": "TicketTemplateDefinition"
       },
       {
-        "description": "Whether the ticket is closed.",
+        "description": "The work order. Null until it's linked, or for a ticket item.",
+        "name": "workOrder",
+        "type": "WorkOrder"
+      },
+      {
+        "description": "The work order definition the work order is created from. Null once the definition is deleted, or for a ticket item.",
+        "name": "workOrderDefinition",
+        "type": "WorkOrderDefinition"
+      },
+      {
+        "description": "Whether the ticket or work order is closed.",
         "name": "isClosed",
         "type": "Boolean!"
       },
@@ -23059,7 +23079,7 @@
         "type": "JSON"
       },
       {
-        "description": "The project template's steps, in order. Null when the project template doesn't create its tickets in steps.",
+        "description": "The project template's steps, in order. Null when the project template doesn't create its tickets and work orders in steps.",
         "name": "steps",
         "type": "[ProjectTemplateStep!]"
       },
@@ -23119,7 +23139,7 @@
     "name": "ProjectTemplateEdge"
   },
   {
-    "description": "A step of a project template. Projects created from the template get the tickets of a step only once every ticket of the previous step is closed.",
+    "description": "A step of a project template. Projects created from the template get the tickets and work orders of a step only once every ticket and work order of the previous step is closed.",
     "fields": [
       {
         "description": "Unique ID. It changes every time the project template's steps are saved.",
@@ -23140,6 +23160,11 @@
         "description": "The ticket template definitions of the step, in order.",
         "name": "ticketTemplateDefinitions",
         "type": "[TicketTemplateDefinition!]!"
+      },
+      {
+        "description": "The work order definitions of the step, in order.",
+        "name": "workOrderDefinitions",
+        "type": "[WorkOrderDefinition!]!"
       }
     ],
     "name": "ProjectTemplateStep"
@@ -24655,7 +24680,7 @@
             "type": "InvoicesFilter"
           }
         ],
-        "description": "Query a paginated list of billing invoices. The arguments 'first' and 'last' are mutually exclusive; only one of them can be set at a time. The same applies to 'after' and 'before'.",
+        "description": "Query a paginated list of billing invoices. The arguments 'first' and 'last' are mutually exclusive; only one of them can be set at a time. The same applies to 'after' and 'before'.\n\n**Note: Selecting `totalCount` on this field adds 1000 to the query's rate limit cost.**",
         "name": "invoices",
         "type": "InvoiceConnection!"
       },
@@ -24687,7 +24712,7 @@
             "type": "PaymentMethodsFilter"
           }
         ],
-        "description": "Query a paginated list of payment methods. The arguments 'first' and 'last' are mutually exclusive; only one of them can be set at a time. The same applies to 'after' and 'before'.",
+        "description": "Query a paginated list of payment methods. The arguments 'first' and 'last' are mutually exclusive; only one of them can be set at a time. The same applies to 'after' and 'before'.\n\n**Note: Selecting `totalCount` on this field adds 1000 to the query's rate limit cost.**",
         "name": "paymentMethods",
         "type": "PaymentMethodConnection!"
       },
@@ -24736,7 +24761,7 @@
             "type": "[BillingSubscriptionsOrderBy!]"
           }
         ],
-        "description": "Query a paginated list of billing subscriptions. The arguments 'first' and 'last' are mutually exclusive; only one of them can be set at a time. The same applies to 'after' and 'before'.",
+        "description": "Query a paginated list of billing subscriptions. The arguments 'first' and 'last' are mutually exclusive; only one of them can be set at a time. The same applies to 'after' and 'before'.\n\n**Note: Selecting `totalCount` on this field adds 1000 to the query's rate limit cost.**",
         "name": "billingSubscriptions",
         "type": "BillingSubscriptionConnection!"
       },
@@ -24780,7 +24805,7 @@
             "type": "UsageRecordsFilter"
           }
         ],
-        "description": "Query a paginated list of usage records. The arguments 'first' and 'last' are mutually exclusive; only one of them can be set at a time. The same applies to 'after' and 'before'.",
+        "description": "Query a paginated list of usage records. The arguments 'first' and 'last' are mutually exclusive; only one of them can be set at a time. The same applies to 'after' and 'before'.\n\n**Note: Selecting `totalCount` on this field adds 1000 to the query's rate limit cost.**",
         "name": "usageRecords",
         "type": "UsageRecordConnection!"
       },
@@ -25134,7 +25159,7 @@
             "type": "String"
           },
           {
-            "description": "Filters to apply to the query",
+            "description": "Filters to apply to the query.",
             "name": "filters",
             "type": "ArchivedInventoryRolesQueryFilters"
           }
@@ -25510,7 +25535,7 @@
             "type": "String"
           },
           {
-            "description": "Filters to apply to the query",
+            "description": "Filters to apply to the query.",
             "name": "filters",
             "type": "InventoryRolesQueryFilters"
           }
@@ -25542,7 +25567,7 @@
             "type": "String"
           },
           {
-            "description": "Filters to apply to the query",
+            "description": "Filters to apply to the query.",
             "name": "filters",
             "type": "ManufacturersQueryFilters"
           }
@@ -27502,7 +27527,7 @@
         "type": "PageInfo!"
       },
       {
-        "description": "Total count of refunds.",
+        "description": "Total count of refunds.\n\n**Note: Selecting this field adds 100 to the query's rate limit cost, unless the field that returns this connection sets another cost.**",
         "name": "totalCount",
         "type": "Int!"
       }
@@ -28053,6 +28078,27 @@
       }
     ],
     "name": "ScheduleEventEdge"
+  },
+  {
+    "description": "The schedule event's parsed recurrence configuration.",
+    "fields": [
+      {
+        "description": "The schedule event's recurrence count. The total number of occurrences in the series. Null when the series is infinite.",
+        "name": "count",
+        "type": "Int"
+      },
+      {
+        "description": "The schedule event's recurrence infinite flag. True when the series repeats indefinitely.",
+        "name": "isInfinite",
+        "type": "Boolean"
+      },
+      {
+        "description": "The schedule event's recurrence timezone. The IANA timezone in which the series is anchored.",
+        "name": "timezone",
+        "type": "String"
+      }
+    ],
+    "name": "ScheduleEventRecurrence"
   },
   {
     "description": "The searchEntities query's result.",
@@ -28788,7 +28834,7 @@
         "type": "PageInfo!"
       },
       {
-        "description": "Total count of tax classifications.",
+        "description": "Total count of tax classifications.\n\n**Note: Selecting this field adds 100 to the query's rate limit cost, unless the field that returns this connection sets another cost.**",
         "name": "totalCount",
         "type": "Int!"
       }
@@ -28861,7 +28907,7 @@
         "type": "PageInfo!"
       },
       {
-        "description": "Total count of tax exemptions.",
+        "description": "Total count of tax exemptions.\n\n**Note: Selecting this field adds 100 to the query's rate limit cost, unless the field that returns this connection sets another cost.**",
         "name": "totalCount",
         "type": "Int!"
       }
@@ -29006,7 +29052,7 @@
         "type": "PageInfo!"
       },
       {
-        "description": "Total count of tax geo zones.",
+        "description": "Total count of tax geo zones.\n\n**Note: Selecting this field adds 100 to the query's rate limit cost, unless the field that returns this connection sets another cost.**",
         "name": "totalCount",
         "type": "Int!"
       }
@@ -29085,7 +29131,7 @@
         "type": "PageInfo!"
       },
       {
-        "description": "Total count of translations.",
+        "description": "Total count of translations.\n\n**Note: Selecting this field adds 100 to the query's rate limit cost, unless the field that returns this connection sets another cost.**",
         "name": "totalCount",
         "type": "Int!"
       }
@@ -29158,7 +29204,7 @@
         "type": "PageInfo!"
       },
       {
-        "description": "Total count of tax provider errors.",
+        "description": "Total count of tax provider errors.\n\n**Note: Selecting this field adds 100 to the query's rate limit cost, unless the field that returns this connection sets another cost.**",
         "name": "totalCount",
         "type": "Int!"
       }
@@ -29236,7 +29282,7 @@
         "type": "PageInfo!"
       },
       {
-        "description": "Total count of tax transactions.",
+        "description": "Total count of tax transactions.\n\n**Note: Selecting this field adds 100 to the query's rate limit cost, unless the field that returns this connection sets another cost.**",
         "name": "totalCount",
         "type": "Int!"
       }
@@ -29304,7 +29350,7 @@
         "type": "PageInfo!"
       },
       {
-        "description": "Total count of tax translations.",
+        "description": "Total count of tax translations.\n\n**Note: Selecting this field adds 100 to the query's rate limit cost, unless the field that returns this connection sets another cost.**",
         "name": "totalCount",
         "type": "Int!"
       }
@@ -30197,6 +30243,11 @@
         "description": "The signed URL for downloading the attachment.",
         "name": "url",
         "type": "String!"
+      },
+      {
+        "description": "The ticket attachment's image metadata, read from the EXIF of the original file. Null for files that are not images, images without EXIF, attachments not processed yet, and attachments not uploaded by a user.",
+        "name": "metadata",
+        "type": "TicketAttachmentMetadata"
       }
     ],
     "name": "TicketAttachment"
@@ -30242,6 +30293,62 @@
       }
     ],
     "name": "TicketAttachmentEdge"
+  },
+  {
+    "description": "Image metadata read from a ticket attachment's EXIF.",
+    "fields": [
+      {
+        "description": "The latitude where the photo was taken, in decimal degrees (WGS84), negative south of the equator.",
+        "name": "latitude",
+        "type": "Float"
+      },
+      {
+        "description": "The longitude where the photo was taken, in decimal degrees (WGS84), negative west of Greenwich.",
+        "name": "longitude",
+        "type": "Float"
+      },
+      {
+        "description": "The altitude where the photo was taken, in meters, negative below sea level.",
+        "name": "altitudeInMeters",
+        "type": "Float"
+      },
+      {
+        "description": "When the photo was taken, in ISO 8601. A local time with no offset (2026-11-09T14:03:22) when the source is CAMERA, UTC (2026-11-09T14:03:22Z) when it is GPS.",
+        "name": "capturedAt",
+        "type": "String"
+      },
+      {
+        "description": "Where the capture time comes from.",
+        "name": "capturedAtSource",
+        "type": "TicketAttachmentCapturedAtSource"
+      },
+      {
+        "description": "The camera's make.",
+        "name": "cameraMake",
+        "type": "String"
+      },
+      {
+        "description": "The camera's model.",
+        "name": "cameraModel",
+        "type": "String"
+      },
+      {
+        "description": "The EXIF orientation, from 1 to 8.",
+        "name": "orientation",
+        "type": "Int"
+      },
+      {
+        "description": "The stored image's width in pixels, before the orientation is applied.",
+        "name": "widthInPixels",
+        "type": "Int"
+      },
+      {
+        "description": "The stored image's height in pixels, before the orientation is applied.",
+        "name": "heightInPixels",
+        "type": "Int"
+      }
+    ],
+    "name": "TicketAttachmentMetadata"
   },
   {
     "description": "Define a ticket category.",
@@ -34938,7 +35045,7 @@
         "type": "PageInfo!"
       },
       {
-        "description": "Total count of usage records.",
+        "description": "Total count of usage records.\n\n**Note: Selecting this field adds 100 to the query's rate limit cost, unless the field that returns this connection sets another cost.**",
         "name": "totalCount",
         "type": "Int!"
       }
@@ -35603,7 +35710,7 @@
     "name": "WebhookTriggerRequestEdge"
   },
   {
-    "description": "A work order managed by the workforce-service.",
+    "description": "Work order managed by the workforce-service.",
     "fields": [
       {
         "description": "Unique ID.",
@@ -35836,6 +35943,11 @@
         "description": "The work order's custom status.",
         "name": "customStatus",
         "type": "WorkOrderCustomStatus"
+      },
+      {
+        "description": "The work order's definition, the template it was created from. Null when the work order was not created from a definition.",
+        "name": "workOrderDefinition",
+        "type": "WorkOrderDefinition"
       },
       {
         "description": "The work order's arrival window. Present when the work order was scheduled within an arrival window; null for work orders assigned outside of arrival windows.",
@@ -36150,6 +36262,32 @@
       }
     ],
     "name": "WorkOrderCustomStatusEdge"
+  },
+  {
+    "description": "WorkOrderDefinition managed by the workforce-service.",
+    "fields": [
+      {
+        "description": "Unique ID.",
+        "name": "id",
+        "type": "GlobalID!"
+      },
+      {
+        "description": "The work order definition's work type.",
+        "name": "workType",
+        "type": "WorkType!"
+      },
+      {
+        "description": "The work order definition's priority.",
+        "name": "priority",
+        "type": "WorkOrderPriority!"
+      },
+      {
+        "description": "The work order definition's description.",
+        "name": "description",
+        "type": "String"
+      }
+    ],
+    "name": "WorkOrderDefinition"
   },
   {
     "description": "Contains a work order and the current edge's cursor.",
@@ -37801,6 +37939,38 @@
         "description": "The date and time when the secret was last updated.",
         "name": "updatedAt",
         "type": "DateTime!"
+      },
+      {
+        "description": "The number of the tenant's workflows whose latest published definition references this secret.",
+        "name": "usageCount",
+        "type": "Int!"
+      },
+      {
+        "args": [
+          {
+            "description": "Returns up to the first `n` elements from the list.",
+            "name": "first",
+            "type": "Int"
+          },
+          {
+            "description": "Returns up to the last `n` elements from the list.",
+            "name": "last",
+            "type": "Int"
+          },
+          {
+            "description": "Returns the elements that come after the specified cursor.",
+            "name": "after",
+            "type": "String"
+          },
+          {
+            "description": "Returns the elements that come before the specified cursor.",
+            "name": "before",
+            "type": "String"
+          }
+        ],
+        "description": "The tenant's workflows whose latest published definition references this secret. The arguments 'first' and 'last' are mutually exclusive; only one of them can be set at a time. The same applies to 'after' and 'before'.",
+        "name": "usages",
+        "type": "WorkflowConnection!"
       }
     ],
     "name": "WorkflowSecret"
@@ -38108,6 +38278,38 @@
         "description": "When this workflow variable was last updated.",
         "name": "updatedAt",
         "type": "DateTime!"
+      },
+      {
+        "description": "The number of the tenant's workflows whose latest published definition references this variable.",
+        "name": "usageCount",
+        "type": "Int!"
+      },
+      {
+        "args": [
+          {
+            "description": "Returns up to the first `n` elements from the list.",
+            "name": "first",
+            "type": "Int"
+          },
+          {
+            "description": "Returns up to the last `n` elements from the list.",
+            "name": "last",
+            "type": "Int"
+          },
+          {
+            "description": "Returns the elements that come after the specified cursor.",
+            "name": "after",
+            "type": "String"
+          },
+          {
+            "description": "Returns the elements that come before the specified cursor.",
+            "name": "before",
+            "type": "String"
+          }
+        ],
+        "description": "The tenant's workflows whose latest published definition references this variable. The arguments 'first' and 'last' are mutually exclusive; only one of them can be set at a time. The same applies to 'after' and 'before'.",
+        "name": "usages",
+        "type": "WorkflowConnection!"
       }
     ],
     "name": "WorkflowVariable"

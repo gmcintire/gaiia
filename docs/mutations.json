@@ -569,7 +569,7 @@
         "type": "CancelAndDuplicateWorkOrderWithWorkTypeInput!"
       }
     ],
-    "description": "Cancel and duplicate a work order with a new work type.",
+    "description": "Cancel and duplicate a work order with a new work type. A technician may only do so on a work order they are assigned to; a caller allowed to edit work orders may do so on any.",
     "name": "cancelAndDuplicateWorkOrderWithWorkType",
     "type": "CancelAndDuplicateWorkOrderWithWorkTypeResult!"
   },
@@ -1728,7 +1728,7 @@
         "type": "EndTechnicianShiftInput!"
       }
     ],
-    "description": "End a technician's shift.",
+    "description": "End a technician's shift. Only the technician themself, or a caller allowed to edit technicians, may end this technician's shift.",
     "name": "endTechnicianShift",
     "type": "EndTechnicianShiftResult!"
   },
@@ -2011,7 +2011,7 @@
         "type": "StartTechnicianShiftInput!"
       }
     ],
-    "description": "Start a technician's shift.",
+    "description": "Start a technician's shift. Only the technician themself, or a caller allowed to edit technicians, may start this technician's shift.",
     "name": "startTechnicianShift",
     "type": "StartTechnicianShiftResult!"
   },
