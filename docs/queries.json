@@ -1314,6 +1314,18 @@
   {
     "args": [
       {
+        "description": "The job's unique ID.",
+        "name": "id",
+        "type": "GlobalID!"
+      }
+    ],
+    "description": "Query a job of an inventory model transfer by its ID, either a validation or a transfer. Fails with INVENTORY_MODEL_TRANSFER_JOB_NOT_FOUND when no such job exists for the current tenant.",
+    "name": "inventoryModelTransferJob",
+    "type": "InventoryModelTransferJob"
+  },
+  {
+    "args": [
+      {
         "description": "Returns up to the first `n` elements from the list.",
         "name": "first",
         "type": "Int"
@@ -1823,7 +1835,7 @@
         "type": "PaymentMethodsFilter"
       }
     ],
-    "description": "Query a paginated list of payment methods. The arguments 'first' and 'last' are mutually exclusive; only one of them can be set at a time. The same applies to 'after' and 'before'.\n\n**Note: Selecting `totalCount` on this field adds 1000 to the query's rate limit cost.**",
+    "description": "Query a paginated list of payment methods. A payment method that was not saved, used for a single recorded payment, is not listed: read it through its payment. The arguments 'first' and 'last' are mutually exclusive; only one of them can be set at a time. The same applies to 'after' and 'before'.\n\n**Note: Selecting `totalCount` on this field adds 1000 to the query's rate limit cost.**",
     "name": "paymentMethods",
     "type": "PaymentMethodConnection!"
   },
@@ -2368,6 +2380,94 @@
     "description": "Query a paginated list of tag definitions.",
     "name": "tagDefinitions",
     "type": "TagDefinitionConnection!"
+  },
+  {
+    "args": [
+      {
+        "description": "Returns the elements that come before the specified cursor.",
+        "name": "before",
+        "type": "String"
+      },
+      {
+        "description": "Returns the elements that come after the specified cursor.",
+        "name": "after",
+        "type": "String"
+      },
+      {
+        "description": "Returns up to the first 'n' elements from the list, at most 1000.",
+        "name": "first",
+        "type": "Int"
+      },
+      {
+        "description": "Returns up to the last 'n' elements from the list, at most 1000.",
+        "name": "last",
+        "type": "Int"
+      }
+    ],
+    "description": "Query a paginated list of tax classifications. The arguments 'first' and 'last' are mutually exclusive; only one of them can be set at a time. The same applies to 'after' and 'before'.\n\n**Note: This field has a maximum page size of 1000 items, with a default of 10 items.**",
+    "name": "taxClassifications",
+    "type": "TaxClassificationConnection!"
+  },
+  {
+    "args": [
+      {
+        "description": "The temporary attribute override's unique ID.",
+        "name": "id",
+        "type": "GlobalID!"
+      }
+    ],
+    "description": "Query a temporary attribute override by unique ID.",
+    "name": "technicianAttributeOverride",
+    "type": "TechnicianAttributeOverride"
+  },
+  {
+    "args": [
+      {
+        "description": "The temporary attribute override's readable ID.",
+        "name": "readableId",
+        "type": "Int!"
+      }
+    ],
+    "description": "Query a temporary attribute override by readable ID.",
+    "name": "technicianAttributeOverrideByReadableId",
+    "type": "TechnicianAttributeOverride"
+  },
+  {
+    "args": [
+      {
+        "description": "Return up to the first `n` temporary attribute overrides from the list.",
+        "name": "first",
+        "type": "Int"
+      },
+      {
+        "description": "Returns up to the last `n` temporary attribute overrides from the list.",
+        "name": "last",
+        "type": "Int"
+      },
+      {
+        "description": "Returns the temporary attribute overrides that come after the specified cursor.",
+        "name": "after",
+        "type": "String"
+      },
+      {
+        "description": "Returns the temporary attribute overrides that come before the specified cursor.",
+        "name": "before",
+        "type": "String"
+      },
+      {
+        "description": "Orders the results by the given fields. Defaults to ascending status: active, then upcoming, then expired.",
+        "name": "orderBy",
+        "type": "[TechnicianAttributeOverrideOrderBy!]"
+      },
+      {
+        "description": "Filters the results.",
+        "name": "filter",
+        "type": "TechnicianAttributeOverrideFilter"
+      }
+    ],
+    "description": "Query the temporary attribute overrides. The arguments `first` and `last` are mutually exclusive; only one of them can be set at a time. The same applies to `after` and `before`.",
+    "name": "technicianAttributeOverrides",
+    "type": "TechnicianAttributeOverrideConnection!"
   },
   {
     "args": [

@@ -868,6 +868,16 @@
     ]
   },
   {
+    "description": "The archiveTechnicianAttributeOverride mutation's expected error codes.",
+    "name": "ArchiveTechnicianAttributeOverrideErrorCode",
+    "values": [
+      {
+        "description": "The temporary attribute override was not found.",
+        "name": "ENTITY_NOT_FOUND"
+      }
+    ]
+  },
+  {
     "description": "The archiveTechnician mutation's expected error codes.",
     "name": "ArchiveTechnicianErrorCode",
     "values": [
@@ -1516,6 +1526,10 @@
       {
         "description": "The work order or technician does not exist.",
         "name": "ENTITY_NOT_FOUND"
+      },
+      {
+        "description": "The technician does not carry every tag of the work order, and the tenant holds work orders to the technicians of their tags. The work order's current primary technician is never refused. See `payload` for the missing tags.",
+        "name": "TECHNICIAN_LACKS_WORK_ORDER_TAGS"
       }
     ]
   },
@@ -2459,6 +2473,14 @@
       {
         "description": "Voice calls.",
         "name": "VOICE"
+      },
+      {
+        "description": "Chat messaging.",
+        "name": "CHAT"
+      },
+      {
+        "description": "Email.",
+        "name": "EMAIL"
       }
     ]
   },
@@ -2645,6 +2667,10 @@
       {
         "description": "The internet provider is invalid.",
         "name": "ACCOUNT_INVALID_PROVIDER"
+      },
+      {
+        "description": "The physical address country is not one of the tenant's supported countries.",
+        "name": "ACCOUNT_COUNTRY_NOT_SUPPORTED"
       },
       {
         "description": "The unit was not found.",
@@ -2883,6 +2909,10 @@
       {
         "description": "No value was provided for one or more of the tenant's tags.",
         "name": "MISSING_REQUIRED_TAGS"
+      },
+      {
+        "description": "One or more of the primary contact's Communication Type slugs do not exist.",
+        "name": "COMMUNICATION_TYPE_NOT_FOUND"
       }
     ]
   },
@@ -3487,6 +3517,10 @@
         "name": "CONVERSATION_INVALID_ADDRESS"
       },
       {
+        "description": "The channel does not support imported conversations yet.",
+        "name": "CONVERSATION_INVALID_CHANNEL"
+      },
+      {
         "description": "The title is not between 1 and 256 characters.",
         "name": "CONVERSATION_INVALID_TITLE"
       },
@@ -3777,6 +3811,20 @@
     ]
   },
   {
+    "description": "The createInventoryModelTransferUploadUrl mutation's expected error codes.",
+    "name": "CreateInventoryModelTransferUploadUrlErrorCode",
+    "values": [
+      {
+        "description": "The file's name is invalid.",
+        "name": "INVENTORY_MODEL_TRANSFER_INVALID_FILE_NAME"
+      },
+      {
+        "description": "The file's extension is invalid. It should be '.csv'.",
+        "name": "INVENTORY_MODEL_TRANSFER_INVALID_FILE_EXTENSION"
+      }
+    ]
+  },
+  {
     "description": "The createInventoryRole mutation's expected error codes.",
     "name": "CreateInventoryRoleErrorCode",
     "values": [
@@ -3863,6 +3911,10 @@
       {
         "description": "Duplicate custom fields were provided.",
         "name": "DUPLICATED_FIELDS"
+      },
+      {
+        "description": "The custom status was not found.",
+        "name": "CUSTOM_STATUS_NOT_FOUND"
       },
       {
         "description": "One or more required custom fields are missing.",
@@ -4047,6 +4099,10 @@
       {
         "description": "A discount product must be discountable.",
         "name": "DISCOUNT_PRODUCT_MUST_BE_DISCOUNTABLE"
+      },
+      {
+        "description": "A fee can only use a one-time payment strategy.",
+        "name": "FEE_MUST_BE_ONE_TIME"
       },
       {
         "description": "A gross percentage must be less than 100.",
@@ -4243,7 +4299,7 @@
         "name": "PERCENTAGE_VALUE_NOT_ALLOWED"
       },
       {
-        "description": "Cannot have a percentage based product with a prepaid payment strategy.",
+        "description": "A fee or a percentage based product cannot use a prepaid payment strategy.",
         "name": "PREPAID_NOT_ALLOWED"
       },
       {
@@ -4253,6 +4309,10 @@
       {
         "description": "A percentage fee cannot use a recurring payment strategy.",
         "name": "PERCENTAGE_FEE_WITH_RECURRING_NOT_ALLOWED"
+      },
+      {
+        "description": "A fee can only use a one-time payment strategy.",
+        "name": "FEE_MUST_BE_ONE_TIME"
       },
       {
         "description": "A gross percentage must be less than 100.",
@@ -4265,6 +4325,10 @@
       {
         "description": "The product was not found.",
         "name": "PRODUCT_NOT_FOUND"
+      },
+      {
+        "description": "A price is linked to a usage allowance that was not found.",
+        "name": "USAGE_ALLOWANCE_NOT_FOUND"
       }
     ]
   },
@@ -4393,6 +4457,10 @@
       {
         "description": "The provided permissions are invalid.",
         "name": "ROLE_INVALID_PERMISSIONS"
+      },
+      {
+        "description": "The name exceeds 100 characters or the description exceeds 240 characters. The message names the field.",
+        "name": "ROLE_MAX_LENGTH_EXCEEDED"
       }
     ]
   },
@@ -4461,6 +4529,24 @@
       {
         "description": "The supplied input was invalid.",
         "name": "TAG_VALUE_VALIDATION_ERROR"
+      }
+    ]
+  },
+  {
+    "description": "The createTechnicianAttributeOverride mutation's expected error codes.",
+    "name": "CreateTechnicianAttributeOverrideErrorCode",
+    "values": [
+      {
+        "description": "The override is not valid: no attribute to replace, no name, an end date before the start date, no technicians, or a capacity block.",
+        "name": "ATTRIBUTE_OVERRIDE_INVALID_INPUT"
+      },
+      {
+        "description": "One or more technicians already have an overlapping override of one of these attributes.",
+        "name": "ATTRIBUTE_OVERRIDE_OVERLAP"
+      },
+      {
+        "description": "One or more technicians could not be found.",
+        "name": "ATTRIBUTE_OVERRIDE_TECHNICIAN_NOT_FOUND"
       }
     ]
   },
@@ -4791,6 +4877,10 @@
       {
         "description": "The due date value is invalid.",
         "name": "TICKET_TEMPLATE_DUE_DATE_VALUE_INVALID"
+      },
+      {
+        "description": "The tenant has reached the limit of active ticket templates.",
+        "name": "TICKET_TEMPLATE_LIMIT_REACHED"
       }
     ]
   },
@@ -5262,6 +5352,10 @@
       {
         "description": "A reference to an inventory model.",
         "name": "INVENTORY_MODEL"
+      },
+      {
+        "description": "A reference to a coverage area.",
+        "name": "COVERAGE_AREA"
       }
     ]
   },
@@ -5499,6 +5593,10 @@
       {
         "description": "The notification could not be delivered.",
         "name": "ERROR"
+      },
+      {
+        "description": "The notification was not sent, because the recipient opted out.",
+        "name": "BLOCKED"
       }
     ]
   },
@@ -5780,6 +5878,10 @@
       {
         "description": "Attribute updated event.",
         "name": "ATTRIBUTE_UPDATED"
+      },
+      {
+        "description": "Attribute updated by the system, not by a user. For example, the condition set to USED when an item is assigned to a customer.",
+        "name": "ATTRIBUTE_UPDATED_AUTOMATICALLY"
       },
       {
         "description": "Created event.",
@@ -6106,6 +6208,122 @@
       {
         "description": "URL type.",
         "name": "URL"
+      }
+    ]
+  },
+  {
+    "description": "The reasons an inventory model transfer job fails.",
+    "name": "InventoryModelTransferJobErrorCode",
+    "values": [
+      {
+        "description": "The CSV file holds no identifier.",
+        "name": "CSV_IS_EMPTY"
+      },
+      {
+        "description": "The CSV file could not be read or parsed.",
+        "name": "CSV_PARSING_ERROR"
+      },
+      {
+        "description": "The current model has no main identifier field.",
+        "name": "CURRENT_MODEL_DOES_NOT_HAVE_MAIN_IDENTIFIER_FIELD"
+      },
+      {
+        "description": "The current model does not exist.",
+        "name": "CURRENT_MODEL_NOT_FOUND"
+      },
+      {
+        "description": "A field is mapped more than once.",
+        "name": "FIELD_MAPPED_MORE_THAN_ONCE"
+      },
+      {
+        "description": "Two mapped fields do not have the same type, or the same regular expression.",
+        "name": "FIELD_TYPE_MISMATCH"
+      },
+      {
+        "description": "A mapped field does not belong to the model it is mapped for.",
+        "name": "MAPPED_FIELD_NOT_FOUND"
+      },
+      {
+        "description": "The two models do not belong to the same manufacturer.",
+        "name": "MODELS_BELONG_TO_DIFFERENT_MANUFACTURERS"
+      },
+      {
+        "description": "The current model and the new model are the same.",
+        "name": "NEW_MODEL_AND_CURRENT_MODEL_ARE_THE_SAME"
+      },
+      {
+        "description": "The new model has no main identifier field.",
+        "name": "NEW_MODEL_DOES_NOT_HAVE_MAIN_IDENTIFIER_FIELD"
+      },
+      {
+        "description": "The new model does not exist.",
+        "name": "NEW_MODEL_NOT_FOUND"
+      },
+      {
+        "description": "The mappings do not cover every field of the current model.",
+        "name": "NUMBER_OF_MAPPED_FIELDS_MISMATCH"
+      },
+      {
+        "description": "The two models do not have the same number of fields.",
+        "name": "NUMBER_OF_MODEL_FIELDS_MISMATCH"
+      },
+      {
+        "description": "The job failed for an unexpected reason. Nothing was transferred.",
+        "name": "UNEXPECTED_ERROR"
+      },
+      {
+        "description": "An item left the current model after it was validated. Nothing was transferred.",
+        "name": "ITEMS_NO_LONGER_ON_CURRENT_MODEL"
+      },
+      {
+        "description": "The validation holds no transferable row.",
+        "name": "NO_VALID_ITEMS_TO_TRANSFER"
+      }
+    ]
+  },
+  {
+    "description": "The phases of an inventory model transfer.",
+    "name": "InventoryModelTransferJobPhase",
+    "values": [
+      {
+        "description": "The job validates the uploaded identifiers, the two models and the field mappings. It changes no inventory item.",
+        "name": "VALIDATION"
+      },
+      {
+        "description": "The job moves the transferable rows of its validation to the new model.",
+        "name": "TRANSFER"
+      }
+    ]
+  },
+  {
+    "description": "The statuses of an inventory model transfer job.",
+    "name": "InventoryModelTransferJobStatus",
+    "values": [
+      {
+        "description": "The job is still running.",
+        "name": "ONGOING"
+      },
+      {
+        "description": "The job is done. A successful validation can still hold rejected rows.",
+        "name": "SUCCESS"
+      },
+      {
+        "description": "The job failed. See the job's error code.",
+        "name": "FAILED"
+      }
+    ]
+  },
+  {
+    "description": "The reasons a row of an inventory model transfer is rejected.",
+    "name": "InventoryModelTransferValidationRowRejectionReason",
+    "values": [
+      {
+        "description": "The identifier already appears on an earlier row of the CSV file. The earlier row is the one transferred.",
+        "name": "DUPLICATED_IDENTIFIER"
+      },
+      {
+        "description": "No inventory item of the current model has this main identifier.",
+        "name": "ITEM_DOES_NOT_EXIST"
       }
     ]
   },
@@ -6711,6 +6929,10 @@
         "name": "CURRENCY_NOT_SUPPORTED"
       },
       {
+        "description": "The processor declined a bank account payment. A declined card payment uses CARD_DECLINED instead.",
+        "name": "DECLINED"
+      },
+      {
         "deprecationReason": "Use 'PROCESSOR_ENTITY_UNUSABLE' instead.",
         "description": "The payment method is no longer usable by the processor (for example, a Stripe payment method detached from its customer) and is non-retryable; billing-service attempts to archive it and disable auto-pay.",
         "name": "DETACHED_PAYMENT_METHOD"
@@ -7150,6 +7372,10 @@
       {
         "description": "TV Add On product category.",
         "name": "TV_ADD_ON"
+      },
+      {
+        "description": "Voice add-on product category.",
+        "name": "VOICE_ADD_ON"
       }
     ]
   },
@@ -7736,7 +7962,7 @@
         "name": "NO_MATCHING_ENTITY_PREFERENCE_FOR_CHANNELS"
       },
       {
-        "description": "No contact information available for the entity.",
+        "description": "The entity's primary contact has no address for a channel, so that channel was not sent. Returned once per skipped channel. When it is the only error code returned, the communication was sent on every other channel; when no channel has an address, nothing was sent.",
         "name": "NO_CONTACT_INFO"
       },
       {
@@ -7766,15 +7992,15 @@
     ]
   },
   {
-    "description": "Expected failures before outbound generation is accepted.",
+    "description": "The sendNausicaaMessage mutation's expected error codes.",
     "name": "SendNausicaaMessageErrorCode",
     "values": [
       {
-        "description": "The nausicaä agent is disabled for the tenant.",
+        "description": "Disabled for nausicaä.",
         "name": "LOUISE_DISABLED"
       },
       {
-        "description": "The nausicaä agent could not accept the generation request.",
+        "description": "Generation unavailable for nausicaä.",
         "name": "LOUISE_GENERATION_UNAVAILABLE"
       }
     ]
@@ -7902,6 +8128,42 @@
       {
         "description": "No file exists at the given file key. Upload the file with the URL from createGeofenceUploadUrl first.",
         "name": "FILE_NOT_FOUND"
+      }
+    ]
+  },
+  {
+    "description": "The startInventoryModelTransfer mutation's expected error codes.",
+    "name": "StartInventoryModelTransferErrorCode",
+    "values": [
+      {
+        "description": "No validation started with startInventoryModelTransferValidation has this ID.",
+        "name": "INVENTORY_MODEL_TRANSFER_VALIDATION_NOT_FOUND"
+      },
+      {
+        "description": "The validation is still ongoing. Poll it until it succeeds.",
+        "name": "INVENTORY_MODEL_TRANSFER_VALIDATION_ONGOING"
+      },
+      {
+        "description": "The validation failed. Start a new validation.",
+        "name": "INVENTORY_MODEL_TRANSFER_VALIDATION_FAILED"
+      },
+      {
+        "description": "A SECRET field is mapped to or from a field of another type.",
+        "name": "INVENTORY_MODEL_TRANSFER_SECRET_FIELD_MAPPING_NOT_ALLOWED"
+      }
+    ]
+  },
+  {
+    "description": "The startInventoryModelTransferValidation mutation's expected error codes.",
+    "name": "StartInventoryModelTransferValidationErrorCode",
+    "values": [
+      {
+        "description": "The file key was not created by createInventoryModelTransferUploadUrl for the current tenant.",
+        "name": "INVENTORY_MODEL_TRANSFER_INVALID_FILE_KEY"
+      },
+      {
+        "description": "No file exists at the given file key. Upload the file with the URL from createInventoryModelTransferUploadUrl first.",
+        "name": "INVENTORY_MODEL_TRANSFER_FILE_NOT_FOUND"
       }
     ]
   },
@@ -8158,6 +8420,50 @@
       {
         "description": "The technician has completed a work order.",
         "name": "COMPLETED"
+      }
+    ]
+  },
+  {
+    "description": "Available fields to order temporary attribute overrides by.",
+    "name": "TechnicianAttributeOverrideOrderByField",
+    "values": [
+      {
+        "description": "Order temporary attribute overrides by their creation date and time.",
+        "name": "CREATED_AT"
+      },
+      {
+        "description": "Order temporary attribute overrides by their end date.",
+        "name": "END_DATE"
+      },
+      {
+        "description": "Order temporary attribute overrides by their name.",
+        "name": "NAME"
+      },
+      {
+        "description": "Order temporary attribute overrides by their readable ID.",
+        "name": "READABLE_ID"
+      },
+      {
+        "description": "Order temporary attribute overrides by their start date.",
+        "name": "START_DATE"
+      },
+      {
+        "description": "Order temporary attribute overrides by their status, derived from their dates and the current day in the request's timezone, or the tenant's when the request carries none. Ascending lists active overrides by end date, then upcoming overrides by start date, then expired overrides by most recent end date first. Descending reverses that whole order, within each status too. Cannot be combined with another field.",
+        "name": "STATUS"
+      }
+    ]
+  },
+  {
+    "description": "The technician attributes that a temporary attribute override can replace.",
+    "name": "TechnicianAttributeType",
+    "values": [
+      {
+        "description": "The technician's base location, from which their travel time is calculated.",
+        "name": "BASE_LOCATION"
+      },
+      {
+        "description": "The technician's coverage areas.",
+        "name": "COVERAGE_AREA"
       }
     ]
   },
@@ -8534,7 +8840,8 @@
         "name": "INVALID_INPUT"
       },
       {
-        "description": "The unique constraints on the time blocker failed.",
+        "deprecationReason": "Never returned since custom type names stopped having to be unique.",
+        "description": "No longer returned: custom type names do not have to be unique.",
         "name": "ENTITY_ALREADY_EXISTS"
       },
       {
@@ -8892,6 +9199,10 @@
       {
         "description": "The ticket template is not archived.",
         "name": "TICKET_TEMPLATE_NOT_ARCHIVED"
+      },
+      {
+        "description": "The tenant has reached the limit of active ticket templates.",
+        "name": "TICKET_TEMPLATE_LIMIT_REACHED"
       }
     ]
   },
@@ -10060,6 +10371,10 @@
         "name": "DUPLICATED_FIELDS"
       },
       {
+        "description": "The custom status was not found.",
+        "name": "CUSTOM_STATUS_NOT_FOUND"
+      },
+      {
         "description": "One or more custom fields are managed by an external source.",
         "name": "CUSTOM_FIELD_MANAGED_BY_EXTERNAL_SOURCE"
       },
@@ -10108,7 +10423,7 @@
     "name": "UpdatePaymentApplyAvailableFundsBehavior",
     "values": [
       {
-        "description": "Balance the account after the update. On success, applies unapplied discounts to open invoices first, then this payment (starting with the source invoice if the account's auto-pay strategy is SOURCE_INVOICE_FIRST, then oldest first), then any other payments' available funds. On failure after success, reapplies other available payment funds to invoices after voiding credits. This is the default.",
+        "description": "Balance the account after the update. On success, applies unapplied discounts to open invoices first, then this payment (starting with the source invoice if the account's auto-pay strategy is SOURCE_INVOICE_FIRST, then oldest first), then any other payments' available funds. On failure after success, once this payment's credits are voided, applies unapplied discounts, then other payments' available funds, to open invoices. This is the default.",
         "name": "DEFAULT"
       },
       {
@@ -10386,6 +10701,14 @@
       {
         "description": "A non-nullable field was set to null.",
         "name": "ROLE_FIELD_NON_NULLABLE"
+      },
+      {
+        "description": "The permissions change a permission that gaiia manages for this role. The message names the permissions; contact gaiia to change them.",
+        "name": "ROLE_MANAGED_PERMISSIONS_CHANGED"
+      },
+      {
+        "description": "The name exceeds 100 characters or the description exceeds 240 characters. The message names the field.",
+        "name": "ROLE_MAX_LENGTH_EXCEEDED"
       }
     ]
   },
@@ -10460,6 +10783,32 @@
       {
         "description": "The tag value was changed by another request.",
         "name": "TAG_VALUE_CHANGED"
+      }
+    ]
+  },
+  {
+    "description": "The updateTechnicianAttributeOverride mutation's expected error codes.",
+    "name": "UpdateTechnicianAttributeOverrideErrorCode",
+    "values": [
+      {
+        "description": "The temporary attribute override was not found.",
+        "name": "ENTITY_NOT_FOUND"
+      },
+      {
+        "description": "A non-nullable field was explicitly set to null.",
+        "name": "ATTRIBUTE_OVERRIDE_FIELD_NON_NULLABLE"
+      },
+      {
+        "description": "The override is not valid: removing its last attribute, an empty name, an end date before the start date, no technicians, or a capacity block.",
+        "name": "ATTRIBUTE_OVERRIDE_INVALID_INPUT"
+      },
+      {
+        "description": "One or more technicians already have an overlapping override of one of these attributes.",
+        "name": "ATTRIBUTE_OVERRIDE_OVERLAP"
+      },
+      {
+        "description": "One or more technicians could not be found.",
+        "name": "ATTRIBUTE_OVERRIDE_TECHNICIAN_NOT_FOUND"
       }
     ]
   },
@@ -10798,6 +11147,10 @@
       {
         "description": "The unit's address latitude is outside -90 to 90, or its longitude outside -180 to 180.",
         "name": "UNIT_ADDRESS_COORDINATES_OUT_OF_RANGE"
+      },
+      {
+        "description": "The unit's address country is not one of the tenant's supported countries.",
+        "name": "UNIT_COUNTRY_NOT_SUPPORTED"
       }
     ]
   },
@@ -11658,7 +12011,7 @@
     "name": "WorkflowOrderByField",
     "values": [
       {
-        "description": "Order workflows by their last execution date.",
+        "description": "Order workflows by their last execution date, test executions excluded.",
         "name": "LAST_EXECUTION_DATE"
       },
       {
