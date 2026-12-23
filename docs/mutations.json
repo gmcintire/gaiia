@@ -372,6 +372,18 @@
   {
     "args": [
       {
+        "description": "The input required to archive a temporary attribute override.",
+        "name": "input",
+        "type": "ArchiveTechnicianAttributeOverrideInput!"
+      }
+    ],
+    "description": "Archive (soft-delete) a temporary attribute override by unique ID. Stays available while temporary attributes are disabled, so an override can always be switched off.",
+    "name": "archiveTechnicianAttributeOverride",
+    "type": "ArchiveTechnicianAttributeOverrideResult!"
+  },
+  {
+    "args": [
+      {
         "description": "The input required to archive a technician team.",
         "name": "input",
         "type": "ArchiveTechnicianTeamInput!"
@@ -1107,6 +1119,18 @@
   {
     "args": [
       {
+        "description": "The createInventoryModelTransferUploadUrl mutation's input.",
+        "name": "input",
+        "type": "CreateInventoryModelTransferUploadUrlInput!"
+      }
+    ],
+    "description": "Create an upload URL for the CSV file of an inventory model transfer. The file has a header line, then one main identifier of an inventory item of the current model per line. Upload it with an HTTP PUT, then pass the file key to startInventoryModelTransferValidation.",
+    "name": "createInventoryModelTransferUploadUrl",
+    "type": "CreateInventoryModelTransferUploadUrlResult!"
+  },
+  {
+    "args": [
+      {
         "description": "The createInventoryRole mutation's input.",
         "name": "input",
         "type": "CreateInventoryRoleInput!"
@@ -1172,7 +1196,7 @@
         "type": "CreatePaymentInput!"
       }
     ],
-    "description": "Create a payment.",
+    "description": "Create a payment with a payment method saved in gaiia. A credit card or bank account is charged. Creating a payment with a cash, check or other payment method is deprecated: use recordPayment instead.",
     "name": "createPayment",
     "type": "CreatePaymentResult!"
   },
@@ -1358,6 +1382,18 @@
     "description": "Create a new technician.",
     "name": "createTechnician",
     "type": "CreateTechnicianResult!"
+  },
+  {
+    "args": [
+      {
+        "description": "The input required to create a temporary attribute override.",
+        "name": "input",
+        "type": "CreateTechnicianAttributeOverrideInput!"
+      }
+    ],
+    "description": "Create a temporary attribute override for one or more technicians.",
+    "name": "createTechnicianAttributeOverride",
+    "type": "CreateTechnicianAttributeOverrideResult!"
   },
   {
     "args": [
@@ -1990,6 +2026,30 @@
     "description": "Start an asynchronous job that creates a geofence from an uploaded GeoJSON file. Use this when createGeofence fails with TOO_LARGE_FOR_SYNCHRONOUS_CREATE.",
     "name": "startCreateGeofenceJob",
     "type": "StartCreateGeofenceJobResult!"
+  },
+  {
+    "args": [
+      {
+        "description": "The startInventoryModelTransfer mutation's input.",
+        "name": "input",
+        "type": "StartInventoryModelTransferInput!"
+      }
+    ],
+    "description": "Start an asynchronous job that moves the transferable rows of a successful validation to the new model, with the models and field mappings that were validated. This cannot be undone: when an inventory item of the new model already has the main identifier of a moved item, the moved item is deleted. Rejected rows are left untouched. A validation gets one transfer attempt: calling this mutation again with the same validation returns the original transfer job, including when that job failed. Request the job's id, status and errorCode: when the status is FAILED, the errorCode in the same response gives the reason. For a fresh attempt, review the current inventory, upload the CSV file again and start a new validation.",
+    "name": "startInventoryModelTransfer",
+    "type": "StartInventoryModelTransferResult!"
+  },
+  {
+    "args": [
+      {
+        "description": "The startInventoryModelTransferValidation mutation's input.",
+        "name": "input",
+        "type": "StartInventoryModelTransferValidationInput!"
+      }
+    ],
+    "description": "Start an asynchronous job that validates an inventory model transfer: the two models, the field mappings and every identifier of the uploaded CSV file. It changes no inventory item. Once the job succeeds, review its validation rows, then pass its ID to startInventoryModelTransfer.",
+    "name": "startInventoryModelTransferValidation",
+    "type": "StartInventoryModelTransferValidationResult!"
   },
   {
     "args": [
@@ -3143,6 +3203,23 @@
     "description": "Update an existing technician.",
     "name": "updateTechnician",
     "type": "UpdateTechnicianResult!"
+  },
+  {
+    "args": [
+      {
+        "description": "The temporary attribute override's unique ID.",
+        "name": "id",
+        "type": "GlobalID!"
+      },
+      {
+        "description": "The input required to update a temporary attribute override.",
+        "name": "input",
+        "type": "UpdateTechnicianAttributeOverrideInput!"
+      }
+    ],
+    "description": "Update an existing temporary attribute override.",
+    "name": "updateTechnicianAttributeOverride",
+    "type": "UpdateTechnicianAttributeOverrideResult!"
   },
   {
     "args": [

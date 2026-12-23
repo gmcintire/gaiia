@@ -800,6 +800,17 @@
     "name": "ArchiveScheduleTemplateInput"
   },
   {
+    "description": "The input required to archive a temporary attribute override.",
+    "fields": [
+      {
+        "description": "The temporary attribute override's unique ID.",
+        "name": "id",
+        "type": "GlobalID!"
+      }
+    ],
+    "name": "ArchiveTechnicianAttributeOverrideInput"
+  },
+  {
     "description": "The input required to archive a technician.",
     "fields": [
       {
@@ -1819,7 +1830,7 @@
     "description": "The input required to cancel billing subscriptions.",
     "fields": [
       {
-        "description": "The billing subscriptions to cancel, from 1 to 20, all belonging to the same billable entity.",
+        "description": "The billing subscriptions to cancel, from 1 to 40, all belonging to the same billable entity.",
         "name": "billingSubscriptions",
         "type": "[CancelBillingSubscriptionInput!]!"
       }
@@ -2600,16 +2611,16 @@
     "name": "ConvertTicketToExternalInput"
   },
   {
-    "description": "The Coordinates input type.",
+    "description": "The input for specifying geographical coordinates.",
     "fields": [
       {
-        "description": "The latitude of the coordinates.",
-        "name": "latitude",
+        "description": "The coordinates' longitude, expressed in decimal degrees.",
+        "name": "longitude",
         "type": "Float!"
       },
       {
-        "description": "The longitude of the coordinates.",
-        "name": "longitude",
+        "description": "The coordinates' latitude, expressed in decimal degrees.",
+        "name": "latitude",
         "type": "Float!"
       }
     ],
@@ -3463,6 +3474,11 @@
         "description": "The contact's role.",
         "name": "role",
         "type": "String"
+      },
+      {
+        "description": "The contact's Communication Type subscriptions, as Communication Type slugs (see the communicationTypeGroups query). When omitted, the contact is subscribed to all Communication Types. An empty list subscribes it to none.",
+        "name": "communicationTypeSubscriptions",
+        "type": "[String!]"
       }
     ],
     "name": "CreateCommercialAccountPrimaryContactInput"
@@ -4062,6 +4078,11 @@
         "description": "The custom fields for the address.",
         "name": "customFields",
         "type": "[AddressCustomFieldInput!]"
+      },
+      {
+        "description": "Where the address's coordinates came from. Send MANUAL when a person placed the pin. Ignored when no coordinates are sent, because the address is then geocoded. Null is treated as not sent.",
+        "name": "coordinatesSource",
+        "type": "AddressCoordinatesSource"
       }
     ],
     "name": "CreateGeoAddressInput"
@@ -4589,6 +4610,17 @@
     "name": "CreateInventoryModelInput"
   },
   {
+    "description": "The createInventoryModelTransferUploadUrl mutation's input.",
+    "fields": [
+      {
+        "description": "The CSV file's name, including its extension. It is only validated: the uploaded file is stored under a generated name, which the file key holds.",
+        "name": "fileName",
+        "type": "String!"
+      }
+    ],
+    "name": "CreateInventoryModelTransferUploadUrlInput"
+  },
+  {
     "description": "The createInventoryRole mutation's input.",
     "fields": [
       {
@@ -4903,12 +4935,12 @@
         "type": "JSONObject!"
       },
       {
-        "description": "The JSON representation of the eligibility rules of the product. See the `ProductEligibilityRuleGraph` type for more information.",
+        "description": "The JSON representation of the eligibility rules of the product. ONE_OF_PRODUCTS rules list their products by UUID in productIds, not by global ID. See the `ProductEligibilityRuleGraph` type for more information.",
         "name": "eligibilityRules",
         "type": "JSON"
       },
       {
-        "description": "The product's payment strategy. This, alongside the usage type, billing scheme, pricing tiers and tiers mode determine how the customer would be billed.",
+        "description": "The product's payment strategy. This, alongside the usage type, billing scheme, pricing tiers and tiers mode determine how the customer would be billed. Defaults to ONE_TIME for a fee and to RECURRING for any other product.",
         "name": "paymentStrategy",
         "type": "PaymentStrategy"
       },
@@ -5019,7 +5051,7 @@
         "type": "GlobalID!"
       },
       {
-        "description": "The product version's payment strategy.",
+        "description": "The product version's payment strategy. Defaults to ONE_TIME for a fee and to RECURRING for any other product.",
         "name": "paymentStrategy",
         "type": "PaymentStrategy"
       },
@@ -5616,12 +5648,12 @@
     "description": "The input required to create a role.",
     "fields": [
       {
-        "description": "The role's name (not nullable).",
+        "description": "The role's name (max 100 characters, not nullable).",
         "name": "name",
         "type": "String!"
       },
       {
-        "description": "The role's description (not nullable).",
+        "description": "The role's description (max 240 characters, not nullable).",
         "name": "description",
         "type": "String!"
       },
@@ -5675,6 +5707,47 @@
       }
     ],
     "name": "CreateTagValueInput"
+  },
+  {
+    "description": "The createTechnicianAttributeOverride mutation's input. An override replaces any combination of the technician's attributes — provide at least one.",
+    "fields": [
+      {
+        "description": "The temporary attribute override's name. At most 60 characters.",
+        "name": "name",
+        "type": "String!"
+      },
+      {
+        "description": "The temporary attribute override's description, explaining why it exists. Rich text, at most 5000 stored characters — markup included, so a shorter visible limit belongs to the editor.",
+        "name": "description",
+        "type": "String"
+      },
+      {
+        "description": "The temporary attribute override's technicians, whose attributes it replaces for its duration.",
+        "name": "technicianIds",
+        "type": "[GlobalID!]!"
+      },
+      {
+        "description": "The temporary attribute override's first day, inclusive.",
+        "name": "startDate",
+        "type": "WorkforceCalendarDate!"
+      },
+      {
+        "description": "The temporary attribute override's last day, inclusive. Leave blank for a single-day override.",
+        "name": "endDate",
+        "type": "WorkforceCalendarDate"
+      },
+      {
+        "description": "The temporary attribute override's base location. Leave blank to leave the technicians' base location alone.",
+        "name": "baseLocation",
+        "type": "TechnicianAttributeOverrideBaseLocationInput"
+      },
+      {
+        "description": "The temporary attribute override's coverage areas. Leave blank to leave the technicians' coverage areas alone. At most 200 coverage areas.",
+        "name": "coverageAreas",
+        "type": "[GlobalID!]"
+      }
+    ],
+    "name": "CreateTechnicianAttributeOverrideInput"
   },
   {
     "description": "The createTechnician mutation's input.",
@@ -7505,6 +7578,33 @@
     "name": "InventoryModelQueryFilters"
   },
   {
+    "description": "Maps a field of the current model to the field of the new model that takes over its values.",
+    "fields": [
+      {
+        "description": "The unique ID of a field of the current model.",
+        "name": "currentModelFieldId",
+        "type": "GlobalID!"
+      },
+      {
+        "description": "The unique ID of the field of the new model. It must have the same type as the field of the current model.",
+        "name": "newModelFieldId",
+        "type": "GlobalID!"
+      }
+    ],
+    "name": "InventoryModelTransferFieldMappingInput"
+  },
+  {
+    "description": "Available filters for the validation rows of an inventory model transfer.",
+    "fields": [
+      {
+        "description": "Filter on whether the row can be transferred.",
+        "name": "isTransferable",
+        "type": "BooleanFilter"
+      }
+    ],
+    "name": "InventoryModelTransferValidationRowFilter"
+  },
+  {
     "description": "Filters for the inventory roles query.",
     "fields": [
       {
@@ -8317,6 +8417,42 @@
     "name": "NotificationsFilter"
   },
   {
+    "description": "Filter nullable datetimes.",
+    "fields": [
+      {
+        "description": "DateTime must match the filter exactly. Pass null to match records where the DateTime is not set.",
+        "name": "equals",
+        "type": "DateTime"
+      },
+      {
+        "description": "DateTime must be different from the filter. Records where the DateTime is not set are excluded. Pass null to match records where the DateTime is set.",
+        "name": "not",
+        "type": "DateTime"
+      },
+      {
+        "description": "DateTime must be before this date.",
+        "name": "lt",
+        "type": "DateTime"
+      },
+      {
+        "description": "DateTime must be on or before this date.",
+        "name": "lte",
+        "type": "DateTime"
+      },
+      {
+        "description": "DateTime must be after this date.",
+        "name": "gt",
+        "type": "DateTime"
+      },
+      {
+        "description": "DateTime must be on or after this date.",
+        "name": "gte",
+        "type": "DateTime"
+      }
+    ],
+    "name": "NullableDateTimeFilter"
+  },
+  {
     "description": "Filter nullable GlobalIDs.",
     "fields": [
       {
@@ -8656,6 +8792,11 @@
         "type": "NullableGlobalIDFilter"
       },
       {
+        "description": "Filter on the transaction ID the payment processor gave the payment.",
+        "name": "processorTransactionId",
+        "type": "ProcessorTransactionIdFilter"
+      },
+      {
         "description": "Orders the results by the given fields.",
         "name": "orderBy",
         "type": "[PaymentOrderBy!]"
@@ -8727,6 +8868,22 @@
     "name": "ProcessorReferenceInput"
   },
   {
+    "description": "Available filters for processor transaction IDs.",
+    "fields": [
+      {
+        "description": "Filter for the given processor transaction ID, matched as sent. Up to 250 characters, not blank. Null applies no filter: it does not select records without a processor transaction ID.",
+        "name": "equals",
+        "type": "String"
+      },
+      {
+        "description": "Filter for any of the given processor transaction IDs, up to 100. Each is matched as sent, up to 250 characters and not blank.",
+        "name": "in",
+        "type": "[String!]"
+      }
+    ],
+    "name": "ProcessorTransactionIdFilter"
+  },
+  {
     "description": "An address to check for product availability.",
     "fields": [
       {
@@ -8787,6 +8944,11 @@
       {
         "description": "The address's unique identifier at the national level.",
         "name": "nationalAddressIdentifier",
+        "type": "String"
+      },
+      {
+        "description": "The address's identifier. 'startProductAvailabilityJob' passes it unchanged to the product availability workflow as 'address.addressId'.",
+        "name": "addressId",
         "type": "String"
       },
       {
@@ -9220,6 +9382,11 @@
         "description": "The refund's status.",
         "name": "status",
         "type": "RefundStatusFilter"
+      },
+      {
+        "description": "The transaction ID the payment processor gave the refund.",
+        "name": "processorTransactionId",
+        "type": "ProcessorTransactionIdFilter"
       }
     ],
     "name": "RefundFilter"
@@ -9535,6 +9702,43 @@
     "name": "StartCreateGeofenceJobInput"
   },
   {
+    "description": "The startInventoryModelTransfer mutation's input.",
+    "fields": [
+      {
+        "description": "The unique ID of a successful validation job, from startInventoryModelTransferValidation.",
+        "name": "validationJobId",
+        "type": "GlobalID!"
+      }
+    ],
+    "name": "StartInventoryModelTransferInput"
+  },
+  {
+    "description": "The startInventoryModelTransferValidation mutation's input.",
+    "fields": [
+      {
+        "description": "The uploaded CSV file's key, from createInventoryModelTransferUploadUrl.",
+        "name": "fileKey",
+        "type": "String!"
+      },
+      {
+        "description": "The unique ID of the model the inventory items are on.",
+        "name": "currentModelId",
+        "type": "GlobalID!"
+      },
+      {
+        "description": "The unique ID of the model to move the inventory items to. It must belong to the same manufacturer as the current model and have as many fields.",
+        "name": "newModelId",
+        "type": "GlobalID!"
+      },
+      {
+        "description": "One mapping for each field of the current model.",
+        "name": "fieldMappings",
+        "type": "[InventoryModelTransferFieldMappingInput!]!"
+      }
+    ],
+    "name": "StartInventoryModelTransferValidationInput"
+  },
+  {
     "description": "Input required to start a product availability job. Set either `address` or `accountId`.",
     "fields": [
       {
@@ -9721,7 +9925,7 @@
     "description": "Available filters for tag definition IDs.",
     "fields": [
       {
-        "description": "Filter by a list of tag definition IDs.",
+        "description": "Filter by a list of tag definition IDs. At most 100 IDs.",
         "name": "in",
         "type": "[GlobalID!]"
       }
@@ -9791,7 +9995,7 @@
     "description": "The tax geo zone exemption's input.",
     "fields": [
       {
-        "description": "The tax geo zone ids.",
+        "description": "The tax geo zone IDs, as TaxGeoZone GlobalIDs or raw UUIDs. Each must name a tax geo zone of the tenant.",
         "name": "taxGeoZoneIds",
         "type": "[String!]!"
       }
@@ -9818,6 +10022,191 @@
       }
     ],
     "name": "TaxOverrideInput"
+  },
+  {
+    "description": "Available filters for a temporary attribute override's base location.",
+    "fields": [
+      {
+        "description": "Filter on the base location's start location.",
+        "name": "startLocation",
+        "type": "TechnicianAttributeOverrideLocationFilter"
+      }
+    ],
+    "name": "TechnicianAttributeOverrideBaseLocationFilter"
+  },
+  {
+    "description": "The base location to apply for a temporary attribute override's duration.",
+    "fields": [
+      {
+        "description": "The base location override's start location, which the technician's day starts from.",
+        "name": "startLocation",
+        "type": "WorkforceLocationInput!"
+      }
+    ],
+    "name": "TechnicianAttributeOverrideBaseLocationInput"
+  },
+  {
+    "description": "Available filters for a coverage area a temporary attribute override applies.",
+    "fields": [
+      {
+        "description": "Filter on the coverage area's unique ID.",
+        "name": "id",
+        "type": "GlobalIDFilter"
+      }
+    ],
+    "name": "TechnicianAttributeOverrideCoverageAreaFilter"
+  },
+  {
+    "description": "Available filters for the coverage areas a temporary attribute override applies.",
+    "fields": [
+      {
+        "description": "At least one coverage area must be found from the filter.",
+        "name": "some",
+        "type": "TechnicianAttributeOverrideCoverageAreaFilter"
+      }
+    ],
+    "name": "TechnicianAttributeOverrideCoverageAreaListFilter"
+  },
+  {
+    "description": "Available filters for temporary attribute overrides.",
+    "fields": [
+      {
+        "description": "Filter on the temporary attribute override's unique ID.",
+        "name": "id",
+        "type": "GlobalIDFilter"
+      },
+      {
+        "description": "Filter on the temporary attribute override's readable ID.",
+        "name": "readableId",
+        "type": "IntFilter"
+      },
+      {
+        "description": "Filter on the temporary attribute override's name.",
+        "name": "name",
+        "type": "StringFilter"
+      },
+      {
+        "description": "Filter on the attribute types the temporary attribute override replaces. Matches an override that replaces the given attribute, whether or not it also replaces others.",
+        "name": "attributeType",
+        "type": "TechnicianAttributeTypeFilter"
+      },
+      {
+        "description": "Filter on the temporary attribute override's start date.",
+        "name": "startDate",
+        "type": "WorkforceCalendarDateFilter"
+      },
+      {
+        "description": "Filter on the temporary attribute override's end date.",
+        "name": "endDate",
+        "type": "WorkforceCalendarDateFilter"
+      },
+      {
+        "description": "Filter on the temporary attribute override's technicians.",
+        "name": "technicians",
+        "type": "TechnicianAttributeOverrideTechnicianListFilter"
+      },
+      {
+        "description": "Filter on the temporary attribute override's base location.",
+        "name": "baseLocation",
+        "type": "TechnicianAttributeOverrideBaseLocationFilter"
+      },
+      {
+        "description": "Filter on the temporary attribute override's coverage areas. Coverage areas are filtered by ID because their names are owned by another service: to filter by name, look up the coverage area IDs first.",
+        "name": "coverageAreas",
+        "type": "TechnicianAttributeOverrideCoverageAreaListFilter"
+      },
+      {
+        "description": "Filter on the temporary attribute override using the OR operator.",
+        "name": "OR",
+        "type": "[TechnicianAttributeOverrideFilter!]"
+      }
+    ],
+    "name": "TechnicianAttributeOverrideFilter"
+  },
+  {
+    "description": "Available filters for a location carried by a temporary attribute override.",
+    "fields": [
+      {
+        "description": "Filter on the location's name.",
+        "name": "name",
+        "type": "StringFilter"
+      }
+    ],
+    "name": "TechnicianAttributeOverrideLocationFilter"
+  },
+  {
+    "description": "To order temporary attribute overrides.",
+    "fields": [
+      {
+        "description": "The direction to order by.",
+        "name": "direction",
+        "type": "OrderByDirection!"
+      },
+      {
+        "description": "The field to order by.",
+        "name": "field",
+        "type": "TechnicianAttributeOverrideOrderByField!"
+      }
+    ],
+    "name": "TechnicianAttributeOverrideOrderBy"
+  },
+  {
+    "description": "Available filters for a technician a temporary attribute override applies to.",
+    "fields": [
+      {
+        "description": "Filter on the technician's unique ID.",
+        "name": "id",
+        "type": "GlobalIDFilter"
+      },
+      {
+        "description": "Filter on the technician's first name.",
+        "name": "firstName",
+        "type": "StringFilter"
+      },
+      {
+        "description": "Filter on the technician's last name.",
+        "name": "lastName",
+        "type": "StringFilter"
+      }
+    ],
+    "name": "TechnicianAttributeOverrideTechnicianFilter"
+  },
+  {
+    "description": "Available filters for the technicians a temporary attribute override applies to.",
+    "fields": [
+      {
+        "description": "At least one technician must be found from the filter.",
+        "name": "some",
+        "type": "TechnicianAttributeOverrideTechnicianFilter"
+      }
+    ],
+    "name": "TechnicianAttributeOverrideTechnicianListFilter"
+  },
+  {
+    "description": "Available filters for technician attribute types.",
+    "fields": [
+      {
+        "description": "Filtering for a specific technician attribute type.",
+        "name": "equals",
+        "type": "TechnicianAttributeType"
+      },
+      {
+        "description": "Filtering out a specific technician attribute type.",
+        "name": "not",
+        "type": "TechnicianAttributeType"
+      },
+      {
+        "description": "Filtering for many technician attribute types.",
+        "name": "in",
+        "type": "[TechnicianAttributeType!]"
+      },
+      {
+        "description": "Filtering out many technician attribute types.",
+        "name": "notIn",
+        "type": "[TechnicianAttributeType!]"
+      }
+    ],
+    "name": "TechnicianAttributeTypeFilter"
   },
   {
     "description": "Input for technician availability analytics query.",
@@ -11017,7 +11406,7 @@
         "type": "UpdateAccountCommunicationPreferencesInput"
       },
       {
-        "description": "The account's custom fields. The input must conform to the existing custom field definitions.",
+        "description": "The account's custom fields. The input must conform to the existing custom field definitions. Active fields are replaced as a whole: an active field left out is removed. Archived fields follow their own rules: an archived field left out keeps its stored value, an archived field sent with its current value is accepted and unchanged, an archived field set to null or an empty string is cleared, and an archived field sent with a new value is rejected.",
         "name": "customFields",
         "type": "JSON"
       },
@@ -11985,6 +12374,11 @@
         "description": "The custom fields to update.",
         "name": "customFields",
         "type": "[AddressCustomFieldInput!]"
+      },
+      {
+        "description": "Where the address's coordinates came from. Send MANUAL when a person placed the pin. Ignored unless latitude and longitude are sent in address. Null is treated as not sent.",
+        "name": "coordinatesSource",
+        "type": "AddressCoordinatesSource"
       }
     ],
     "name": "UpdateGeoAddressInput"
@@ -12342,7 +12736,7 @@
         "type": "[GlobalID!]"
       },
       {
-        "description": "The network site's custom status unique ID.",
+        "description": "The network site's custom status unique ID (nullable).",
         "name": "customStatusId",
         "type": "GlobalID"
       }
@@ -12525,7 +12919,7 @@
         "type": "JSONObject"
       },
       {
-        "description": "The JSON representation of the eligibility rules of the product (nullable).",
+        "description": "The JSON representation of the eligibility rules of the product (not nullable). ONE_OF_PRODUCTS rules list their products by UUID in productIds, not by global ID. Send an empty list to remove every rule.",
         "name": "eligibilityRules",
         "type": "JSON"
       },
@@ -12838,12 +13232,12 @@
     "description": "The input required to update a role.",
     "fields": [
       {
-        "description": "The role's name. Omit to keep unchanged; passing null returns ROLE_FIELD_NON_NULLABLE.",
+        "description": "The role's name (max 100 characters). Omit to keep unchanged; passing null returns ROLE_FIELD_NON_NULLABLE.",
         "name": "name",
         "type": "String"
       },
       {
-        "description": "The role's description. Omit to keep unchanged; passing null returns ROLE_FIELD_NON_NULLABLE.",
+        "description": "The role's description (max 240 characters). Omit to keep unchanged; passing null returns ROLE_FIELD_NON_NULLABLE.",
         "name": "description",
         "type": "String"
       },
@@ -12913,6 +13307,47 @@
       }
     ],
     "name": "UpdateTaxExemptionsMutationInput"
+  },
+  {
+    "description": "The updateTechnicianAttributeOverride mutation's input. Every field is optional — omit a field to leave it unchanged. Setting an attribute to null, such as baseLocation or coverageAreas, stops the override replacing it; it must keep at least one.",
+    "fields": [
+      {
+        "description": "The temporary attribute override's name (not nullable). At most 60 characters.",
+        "name": "name",
+        "type": "String"
+      },
+      {
+        "description": "The temporary attribute override's description (nullable). Set to null to clear it. Rich text, at most 5000 stored characters — markup included, so a shorter visible limit belongs to the editor.",
+        "name": "description",
+        "type": "String"
+      },
+      {
+        "description": "The temporary attribute override's technicians (not nullable). Replaces the existing list.",
+        "name": "technicianIds",
+        "type": "[GlobalID!]"
+      },
+      {
+        "description": "The temporary attribute override's first day, inclusive (not nullable).",
+        "name": "startDate",
+        "type": "WorkforceCalendarDate"
+      },
+      {
+        "description": "The temporary attribute override's last day, inclusive (nullable). Set to null to collapse the override to a single day.",
+        "name": "endDate",
+        "type": "WorkforceCalendarDate"
+      },
+      {
+        "description": "The temporary attribute override's base location (nullable). Provide it to add or replace the base location, or set it to null to stop overriding the base location.",
+        "name": "baseLocation",
+        "type": "TechnicianAttributeOverrideBaseLocationInput"
+      },
+      {
+        "description": "The temporary attribute override's coverage areas (nullable). Provide them to add or replace the coverage areas, or set to null to stop overriding the coverage areas. At most 200 coverage areas.",
+        "name": "coverageAreas",
+        "type": "[GlobalID!]"
+      }
+    ],
+    "name": "UpdateTechnicianAttributeOverrideInput"
   },
   {
     "description": "The updateTechnician mutation's input. Every field is optional; omit a field to leave it unchanged. Setting a (not nullable) field to null returns a TECHNICIAN_FIELD_NON_NULLABLE error; setting a (nullable) field to null clears it.",
@@ -14732,7 +15167,7 @@
         "type": "WorkflowIntegrationFilter"
       },
       {
-        "description": "Filter on the workflow's last execution date.",
+        "description": "Filter on the workflow's last execution date, test executions excluded. A null equals matches the workflows with no execution other than tests.",
         "name": "lastExecutionDate",
         "type": "DateTimeFilter"
       },
@@ -15206,6 +15641,37 @@
       }
     ],
     "name": "WorkforceAnalyticsFilter"
+  },
+  {
+    "description": "Available filters for calendar dates.",
+    "fields": [
+      {
+        "description": "Calendar date must be equal to the filter.",
+        "name": "equals",
+        "type": "WorkforceCalendarDate"
+      },
+      {
+        "description": "Calendar date must be before the filter.",
+        "name": "lt",
+        "type": "WorkforceCalendarDate"
+      },
+      {
+        "description": "Calendar date must be on or before the filter.",
+        "name": "lte",
+        "type": "WorkforceCalendarDate"
+      },
+      {
+        "description": "Calendar date must be after the filter.",
+        "name": "gt",
+        "type": "WorkforceCalendarDate"
+      },
+      {
+        "description": "Calendar date must be on or after the filter.",
+        "name": "gte",
+        "type": "WorkforceCalendarDate"
+      }
+    ],
+    "name": "WorkforceCalendarDateFilter"
   },
   {
     "description": "Available filters for coverage areas in the workforce module.",

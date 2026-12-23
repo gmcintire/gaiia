@@ -2967,6 +2967,33 @@
     "args": [
       {
         "defaultValue": null,
+        "description": "The job's unique ID.",
+        "name": "id",
+        "type": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+            "kind": "SCALAR",
+            "name": "GlobalID",
+            "ofType": null
+          }
+        }
+      }
+    ],
+    "deprecationReason": null,
+    "description": "Query a job of an inventory model transfer by its ID, either a validation or a transfer. Fails with INVENTORY_MODEL_TRANSFER_JOB_NOT_FOUND when no such job exists for the current tenant.",
+    "isDeprecated": false,
+    "name": "inventoryModelTransferJob",
+    "type": {
+      "kind": "OBJECT",
+      "name": "InventoryModelTransferJob",
+      "ofType": null
+    }
+  },
+  {
+    "args": [
+      {
+        "defaultValue": null,
         "description": "Returns up to the first `n` elements from the list.",
         "name": "first",
         "type": {
@@ -4084,7 +4111,7 @@
       }
     ],
     "deprecationReason": null,
-    "description": "Query a paginated list of payment methods. The arguments 'first' and 'last' are mutually exclusive; only one of them can be set at a time. The same applies to 'after' and 'before'.\n\n**Note: Selecting `totalCount` on this field adds 1000 to the query's rate limit cost.**",
+    "description": "Query a paginated list of payment methods. A payment method that was not saved, used for a single recorded payment, is not listed: read it through its payment. The arguments 'first' and 'last' are mutually exclusive; only one of them can be set at a time. The same applies to 'after' and 'before'.\n\n**Note: Selecting `totalCount` on this field adds 1000 to the query's rate limit cost.**",
     "isDeprecated": false,
     "name": "paymentMethods",
     "type": {
@@ -5367,6 +5394,202 @@
       "ofType": {
         "kind": "OBJECT",
         "name": "TagDefinitionConnection",
+        "ofType": null
+      }
+    }
+  },
+  {
+    "args": [
+      {
+        "defaultValue": null,
+        "description": "Returns the elements that come before the specified cursor.",
+        "name": "before",
+        "type": {
+          "kind": "SCALAR",
+          "name": "String",
+          "ofType": null
+        }
+      },
+      {
+        "defaultValue": null,
+        "description": "Returns the elements that come after the specified cursor.",
+        "name": "after",
+        "type": {
+          "kind": "SCALAR",
+          "name": "String",
+          "ofType": null
+        }
+      },
+      {
+        "defaultValue": null,
+        "description": "Returns up to the first 'n' elements from the list, at most 1000.",
+        "name": "first",
+        "type": {
+          "kind": "SCALAR",
+          "name": "Int",
+          "ofType": null
+        }
+      },
+      {
+        "defaultValue": null,
+        "description": "Returns up to the last 'n' elements from the list, at most 1000.",
+        "name": "last",
+        "type": {
+          "kind": "SCALAR",
+          "name": "Int",
+          "ofType": null
+        }
+      }
+    ],
+    "deprecationReason": null,
+    "description": "Query a paginated list of tax classifications. The arguments 'first' and 'last' are mutually exclusive; only one of them can be set at a time. The same applies to 'after' and 'before'.\n\n**Note: This field has a maximum page size of 1000 items, with a default of 10 items.**",
+    "isDeprecated": false,
+    "name": "taxClassifications",
+    "type": {
+      "kind": "NON_NULL",
+      "name": null,
+      "ofType": {
+        "kind": "OBJECT",
+        "name": "TaxClassificationConnection",
+        "ofType": null
+      }
+    }
+  },
+  {
+    "args": [
+      {
+        "defaultValue": null,
+        "description": "The temporary attribute override's unique ID.",
+        "name": "id",
+        "type": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+            "kind": "SCALAR",
+            "name": "GlobalID",
+            "ofType": null
+          }
+        }
+      }
+    ],
+    "deprecationReason": null,
+    "description": "Query a temporary attribute override by unique ID.",
+    "isDeprecated": false,
+    "name": "technicianAttributeOverride",
+    "type": {
+      "kind": "OBJECT",
+      "name": "TechnicianAttributeOverride",
+      "ofType": null
+    }
+  },
+  {
+    "args": [
+      {
+        "defaultValue": null,
+        "description": "The temporary attribute override's readable ID.",
+        "name": "readableId",
+        "type": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+            "kind": "SCALAR",
+            "name": "Int",
+            "ofType": null
+          }
+        }
+      }
+    ],
+    "deprecationReason": null,
+    "description": "Query a temporary attribute override by readable ID.",
+    "isDeprecated": false,
+    "name": "technicianAttributeOverrideByReadableId",
+    "type": {
+      "kind": "OBJECT",
+      "name": "TechnicianAttributeOverride",
+      "ofType": null
+    }
+  },
+  {
+    "args": [
+      {
+        "defaultValue": null,
+        "description": "Return up to the first `n` temporary attribute overrides from the list.",
+        "name": "first",
+        "type": {
+          "kind": "SCALAR",
+          "name": "Int",
+          "ofType": null
+        }
+      },
+      {
+        "defaultValue": null,
+        "description": "Returns up to the last `n` temporary attribute overrides from the list.",
+        "name": "last",
+        "type": {
+          "kind": "SCALAR",
+          "name": "Int",
+          "ofType": null
+        }
+      },
+      {
+        "defaultValue": null,
+        "description": "Returns the temporary attribute overrides that come after the specified cursor.",
+        "name": "after",
+        "type": {
+          "kind": "SCALAR",
+          "name": "String",
+          "ofType": null
+        }
+      },
+      {
+        "defaultValue": null,
+        "description": "Returns the temporary attribute overrides that come before the specified cursor.",
+        "name": "before",
+        "type": {
+          "kind": "SCALAR",
+          "name": "String",
+          "ofType": null
+        }
+      },
+      {
+        "defaultValue": null,
+        "description": "Orders the results by the given fields. Defaults to ascending status: active, then upcoming, then expired.",
+        "name": "orderBy",
+        "type": {
+          "kind": "LIST",
+          "name": null,
+          "ofType": {
+            "kind": "NON_NULL",
+            "name": null,
+            "ofType": {
+              "kind": "INPUT_OBJECT",
+              "name": "TechnicianAttributeOverrideOrderBy",
+              "ofType": null
+            }
+          }
+        }
+      },
+      {
+        "defaultValue": null,
+        "description": "Filters the results.",
+        "name": "filter",
+        "type": {
+          "kind": "INPUT_OBJECT",
+          "name": "TechnicianAttributeOverrideFilter",
+          "ofType": null
+        }
+      }
+    ],
+    "deprecationReason": null,
+    "description": "Query the temporary attribute overrides. The arguments `first` and `last` are mutually exclusive; only one of them can be set at a time. The same applies to `after` and `before`.",
+    "isDeprecated": false,
+    "name": "technicianAttributeOverrides",
+    "type": {
+      "kind": "NON_NULL",
+      "name": null,
+      "ofType": {
+        "kind": "OBJECT",
+        "name": "TechnicianAttributeOverrideConnection",
         "ofType": null
       }
     }

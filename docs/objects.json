@@ -3001,6 +3001,38 @@
     "name": "ArchiveScheduleTemplateResult"
   },
   {
+    "description": "An archiveTechnicianAttributeOverride mutation's expected error.",
+    "fields": [
+      {
+        "description": "The error's message.",
+        "name": "message",
+        "type": "String!"
+      },
+      {
+        "description": "The error's code.",
+        "name": "code",
+        "type": "ArchiveTechnicianAttributeOverrideErrorCode!"
+      }
+    ],
+    "name": "ArchiveTechnicianAttributeOverrideError"
+  },
+  {
+    "description": "The archiveTechnicianAttributeOverride mutation's result.",
+    "fields": [
+      {
+        "description": "The archived temporary attribute override.",
+        "name": "technicianAttributeOverride",
+        "type": "TechnicianAttributeOverride"
+      },
+      {
+        "description": "The expected errors that occurred.",
+        "name": "errors",
+        "type": "[ArchiveTechnicianAttributeOverrideError!]"
+      }
+    ],
+    "name": "ArchiveTechnicianAttributeOverrideResult"
+  },
+  {
     "description": "An archiveTechnician mutation's expected error.",
     "fields": [
       {
@@ -3645,6 +3677,17 @@
     "name": "AssignTechnicianToWorkOrderResult"
   },
   {
+    "description": "Detail for TECHNICIAN_LACKS_WORK_ORDER_TAGS: the tags of the work order the technician does not carry.",
+    "fields": [
+      {
+        "description": "The tags of the work order the technician does not carry.",
+        "name": "missingTags",
+        "type": "[TagValue!]!"
+      }
+    ],
+    "name": "AssignTechnicianToWorkOrderTechnicianLacksWorkOrderTagsErrorPayload"
+  },
+  {
     "description": "The assignUpstreamDeviceToInventoryItem mutation's error.",
     "fields": [
       {
@@ -3863,7 +3906,7 @@
     "name": "AvailableStartTimesByWorkOrderIdQueryResult"
   },
   {
-    "description": "The avalara tax classification.",
+    "description": "The Avalara tax classification.",
     "fields": [
       {
         "description": "The Input Type ID defines the input fields (charge, lines, locations, and minutes) required when using the transaction/service pair.",
@@ -5080,7 +5123,7 @@
     "fields": [
       {
         "deprecationReason": "Use languageCode instead.",
-        "description": "The language of the translation, in lowercase (en, fr).",
+        "description": "The language of the translation, in lowercase (en, fr, es).",
         "name": "language",
         "type": "String!"
       },
@@ -6468,7 +6511,7 @@
     "description": "Represents a geographical area that defines the boundaries of coverage.",
     "fields": [
       {
-        "description": "The coverage area's unique ID.",
+        "description": "Unique ID.",
         "name": "id",
         "type": "GlobalID!"
       },
@@ -7903,6 +7946,38 @@
     "name": "CreateInventoryModelResult"
   },
   {
+    "description": "The createInventoryModelTransferUploadUrl mutation's expected error.",
+    "fields": [
+      {
+        "description": "The error's message.",
+        "name": "message",
+        "type": "String!"
+      },
+      {
+        "description": "The error's code.",
+        "name": "code",
+        "type": "CreateInventoryModelTransferUploadUrlErrorCode!"
+      }
+    ],
+    "name": "CreateInventoryModelTransferUploadUrlError"
+  },
+  {
+    "description": "The createInventoryModelTransferUploadUrl mutation's result.",
+    "fields": [
+      {
+        "description": "The upload destination, null if the mutation failed.",
+        "name": "uploadUrl",
+        "type": "InventoryModelTransferUploadUrl"
+      },
+      {
+        "description": "The expected errors that occurred.",
+        "name": "errors",
+        "type": "[CreateInventoryModelTransferUploadUrlError!]"
+      }
+    ],
+    "name": "CreateInventoryModelTransferUploadUrlResult"
+  },
+  {
     "description": "Define a createInventoryRole mutation's expected error.",
     "fields": [
       {
@@ -8473,6 +8548,43 @@
       }
     ],
     "name": "CreateTagValueResult"
+  },
+  {
+    "description": "A createTechnicianAttributeOverride mutation's expected error.",
+    "fields": [
+      {
+        "description": "The error's message.",
+        "name": "message",
+        "type": "String!"
+      },
+      {
+        "description": "The error's code.",
+        "name": "code",
+        "type": "CreateTechnicianAttributeOverrideErrorCode!"
+      },
+      {
+        "description": "Typed detail for the error; shape depends on the code. Null for codes that carry no data.",
+        "name": "payload",
+        "type": "CreateTechnicianAttributeOverrideErrorPayload"
+      }
+    ],
+    "name": "CreateTechnicianAttributeOverrideError"
+  },
+  {
+    "description": "The createTechnicianAttributeOverride mutation's result.",
+    "fields": [
+      {
+        "description": "The created temporary attribute override.",
+        "name": "technicianAttributeOverride",
+        "type": "TechnicianAttributeOverride"
+      },
+      {
+        "description": "The expected errors that occurred.",
+        "name": "errors",
+        "type": "[CreateTechnicianAttributeOverrideError!]"
+      }
+    ],
+    "name": "CreateTechnicianAttributeOverrideResult"
   },
   {
     "description": "A createTechnician mutation's expected error.",
@@ -15015,6 +15127,178 @@
     "name": "InventoryModelFieldEdge"
   },
   {
+    "description": "An asynchronous job of an inventory model transfer, either its validation or the transfer itself.",
+    "fields": [
+      {
+        "description": "The job's unique ID.",
+        "name": "id",
+        "type": "GlobalID!"
+      },
+      {
+        "description": "The job's phase.",
+        "name": "phase",
+        "type": "InventoryModelTransferJobPhase!"
+      },
+      {
+        "description": "The job's current status.",
+        "name": "status",
+        "type": "InventoryModelTransferJobStatus!"
+      },
+      {
+        "description": "Why the job failed. Null unless the status is FAILED.",
+        "name": "errorCode",
+        "type": "InventoryModelTransferJobErrorCode"
+      },
+      {
+        "description": "The number of rows the job has to process: every row of the CSV file for a validation, the transferable rows for a transfer.",
+        "name": "totalRowCount",
+        "type": "Int!"
+      },
+      {
+        "description": "The number of rows the job has processed so far.",
+        "name": "processedRowCount",
+        "type": "Int!"
+      },
+      {
+        "args": [
+          {
+            "description": "Returns up to the first `n` elements from the list.",
+            "name": "first",
+            "type": "Int"
+          },
+          {
+            "description": "Returns up to the last `n` elements from the list.",
+            "name": "last",
+            "type": "Int"
+          },
+          {
+            "description": "Returns the elements that come after the specified cursor.",
+            "name": "after",
+            "type": "String"
+          },
+          {
+            "description": "Returns the elements that come before the specified cursor.",
+            "name": "before",
+            "type": "String"
+          },
+          {
+            "description": "Filter to apply to the rows.",
+            "name": "filter",
+            "type": "InventoryModelTransferValidationRowFilter"
+          }
+        ],
+        "description": "The rows of the validation, in the order of the CSV file. A transfer job answers with the rows of the validation it executes. Empty until the validation succeeds. The arguments 'first' and 'last' are mutually exclusive; only one of them can be set at a time. The same applies to 'after' and 'before'.",
+        "name": "validationRows",
+        "type": "InventoryModelTransferValidationRowConnection!"
+      },
+      {
+        "description": "The date and time the job was started.",
+        "name": "createdAt",
+        "type": "DateTime!"
+      },
+      {
+        "description": "The date and time the job was last updated.",
+        "name": "updatedAt",
+        "type": "DateTime!"
+      }
+    ],
+    "name": "InventoryModelTransferJob"
+  },
+  {
+    "description": "An upload destination for the CSV file of an inventory model transfer.",
+    "fields": [
+      {
+        "description": "The URL to upload the CSV file to with an HTTP PUT and the header 'Content-Type: text/csv'. Expires 5 minutes after this mutation runs.",
+        "name": "url",
+        "type": "String!"
+      },
+      {
+        "description": "The uploaded file's key. Pass it to startInventoryModelTransferValidation.",
+        "name": "fileKey",
+        "type": "String!"
+      }
+    ],
+    "name": "InventoryModelTransferUploadUrl"
+  },
+  {
+    "description": "A row of the CSV file of an inventory model transfer, as its validation left it.",
+    "fields": [
+      {
+        "description": "The row's unique ID.",
+        "name": "id",
+        "type": "GlobalID!"
+      },
+      {
+        "description": "The row's position among the rows of the CSV file. The header is row 1, so the first identifier is row 2. Blank lines are not counted, so in a file that has some, this is not the line number a text editor shows.",
+        "name": "rowNumber",
+        "type": "Int!"
+      },
+      {
+        "description": "The identifier read on the row.",
+        "name": "identifier",
+        "type": "String!"
+      },
+      {
+        "description": "Whether the transfer moves the row's inventory item to the new model.",
+        "name": "isTransferable",
+        "type": "Boolean!"
+      },
+      {
+        "description": "Why the row is rejected. Null when the row is transferable.",
+        "name": "rejectionReason",
+        "type": "InventoryModelTransferValidationRowRejectionReason"
+      },
+      {
+        "description": "The inventory item the identifier resolved to. Null when the row is rejected.",
+        "name": "inventoryItem",
+        "type": "InventoryItem"
+      }
+    ],
+    "name": "InventoryModelTransferValidationRow"
+  },
+  {
+    "description": "A paginated list of inventory model transfer validation rows.",
+    "fields": [
+      {
+        "description": "Current page's edges.",
+        "name": "edges",
+        "type": "[InventoryModelTransferValidationRowEdge!]!"
+      },
+      {
+        "description": "Current page's inventory model transfer validation rows.",
+        "name": "nodes",
+        "type": "[InventoryModelTransferValidationRow!]!"
+      },
+      {
+        "description": "Current page's information.",
+        "name": "pageInfo",
+        "type": "PageInfo!"
+      },
+      {
+        "description": "Total count of inventory model transfer validation rows.",
+        "name": "totalCount",
+        "type": "Int!"
+      }
+    ],
+    "name": "InventoryModelTransferValidationRowConnection"
+  },
+  {
+    "description": "An edge in a connection of inventory model transfer validation rows.",
+    "fields": [
+      {
+        "description": "A cursor for use in pagination.",
+        "name": "cursor",
+        "type": "String!"
+      },
+      {
+        "description": "The item at the end of the edge.",
+        "name": "node",
+        "type": "InventoryModelTransferValidationRow!"
+      }
+    ],
+    "name": "InventoryModelTransferValidationRowEdge"
+  },
+  {
     "description": "The information related to an inventory role.",
     "fields": [
       {
@@ -15462,9 +15746,15 @@
         "type": "DateTime"
       },
       {
+        "deprecationReason": "Use 'overdueAt' instead.",
         "description": "The invoice is marked as overdue.",
         "name": "isMarkedAsOverdue",
         "type": "Boolean"
+      },
+      {
+        "description": "The date at which the invoice was marked as overdue. Null until it is marked.",
+        "name": "overdueAt",
+        "type": "DateTime"
       }
     ],
     "name": "Invoice"
@@ -17000,7 +17290,7 @@
             "type": "CreatePaymentInput!"
           }
         ],
-        "description": "Create a payment.",
+        "description": "Create a payment with a payment method saved in gaiia. A credit card or bank account is charged. Creating a payment with a cash, check or other payment method is deprecated: use recordPayment instead.",
         "name": "createPayment",
         "type": "CreatePaymentResult!"
       },
@@ -17675,6 +17965,18 @@
       {
         "args": [
           {
+            "description": "The createInventoryModelTransferUploadUrl mutation's input.",
+            "name": "input",
+            "type": "CreateInventoryModelTransferUploadUrlInput!"
+          }
+        ],
+        "description": "Create an upload URL for the CSV file of an inventory model transfer. The file has a header line, then one main identifier of an inventory item of the current model per line. Upload it with an HTTP PUT, then pass the file key to startInventoryModelTransferValidation.",
+        "name": "createInventoryModelTransferUploadUrl",
+        "type": "CreateInventoryModelTransferUploadUrlResult!"
+      },
+      {
+        "args": [
+          {
             "description": "The createInventoryRole mutation's input.",
             "name": "input",
             "type": "CreateInventoryRoleInput!"
@@ -17731,6 +18033,30 @@
         "description": "Move a quantity of a non-serialized item model from one assignation to another.",
         "name": "moveNonSerializedItems",
         "type": "MoveNonSerializedItemsResult!"
+      },
+      {
+        "args": [
+          {
+            "description": "The startInventoryModelTransfer mutation's input.",
+            "name": "input",
+            "type": "StartInventoryModelTransferInput!"
+          }
+        ],
+        "description": "Start an asynchronous job that moves the transferable rows of a successful validation to the new model, with the models and field mappings that were validated. This cannot be undone: when an inventory item of the new model already has the main identifier of a moved item, the moved item is deleted. Rejected rows are left untouched. A validation gets one transfer attempt: calling this mutation again with the same validation returns the original transfer job, including when that job failed. Request the job's id, status and errorCode: when the status is FAILED, the errorCode in the same response gives the reason. For a fresh attempt, review the current inventory, upload the CSV file again and start a new validation.",
+        "name": "startInventoryModelTransfer",
+        "type": "StartInventoryModelTransferResult!"
+      },
+      {
+        "args": [
+          {
+            "description": "The startInventoryModelTransferValidation mutation's input.",
+            "name": "input",
+            "type": "StartInventoryModelTransferValidationInput!"
+          }
+        ],
+        "description": "Start an asynchronous job that validates an inventory model transfer: the two models, the field mappings and every identifier of the uploaded CSV file. It changes no inventory item. Once the job succeeds, review its validation rows, then pass its ID to startInventoryModelTransfer.",
+        "name": "startInventoryModelTransferValidation",
+        "type": "StartInventoryModelTransferValidationResult!"
       },
       {
         "args": [
@@ -19374,6 +19700,47 @@
       {
         "args": [
           {
+            "description": "The input required to create a temporary attribute override.",
+            "name": "input",
+            "type": "CreateTechnicianAttributeOverrideInput!"
+          }
+        ],
+        "description": "Create a temporary attribute override for one or more technicians.",
+        "name": "createTechnicianAttributeOverride",
+        "type": "CreateTechnicianAttributeOverrideResult!"
+      },
+      {
+        "args": [
+          {
+            "description": "The temporary attribute override's unique ID.",
+            "name": "id",
+            "type": "GlobalID!"
+          },
+          {
+            "description": "The input required to update a temporary attribute override.",
+            "name": "input",
+            "type": "UpdateTechnicianAttributeOverrideInput!"
+          }
+        ],
+        "description": "Update an existing temporary attribute override.",
+        "name": "updateTechnicianAttributeOverride",
+        "type": "UpdateTechnicianAttributeOverrideResult!"
+      },
+      {
+        "args": [
+          {
+            "description": "The input required to archive a temporary attribute override.",
+            "name": "input",
+            "type": "ArchiveTechnicianAttributeOverrideInput!"
+          }
+        ],
+        "description": "Archive (soft-delete) a temporary attribute override by unique ID. Stays available while temporary attributes are disabled, so an override can always be switched off.",
+        "name": "archiveTechnicianAttributeOverride",
+        "type": "ArchiveTechnicianAttributeOverrideResult!"
+      },
+      {
+        "args": [
+          {
             "description": "The input required to add a schedule to a technician.",
             "name": "input",
             "type": "AddScheduleToTechnicianInput!"
@@ -20715,9 +21082,30 @@
         "description": "The bundles applied to this order. The arguments `first` and `last` are mutually exclusive; only one of them can be set at a time. The same applies to `after` and `before`.",
         "name": "bundles",
         "type": "OrderBundleConnection!"
+      },
+      {
+        "description": "The order's activation details, as the customer entered them. Null while the order holds none.",
+        "name": "activation",
+        "type": "OrderActivation"
       }
     ],
     "name": "Order"
+  },
+  {
+    "description": "An order's activation details, as entered by the customer. A field the order progression's activation also tracks has the name of its matching node.",
+    "fields": [
+      {
+        "description": "The requested appointment date for the services.",
+        "name": "requestedAppointmentDate",
+        "type": "String"
+      },
+      {
+        "description": "The appointment time slot preferences, for activations requiring installation. A plain list rather than a connection, like the activation input's appointments: a customer gives a few preferences at most.",
+        "name": "appointments",
+        "type": "[OrderAppointment!]!"
+      }
+    ],
+    "name": "OrderActivation"
   },
   {
     "description": "An address associated with an order.",
@@ -20794,6 +21182,27 @@
       }
     ],
     "name": "OrderAddress"
+  },
+  {
+    "description": "An order's appointment time slot preference, as chosen by the customer.",
+    "fields": [
+      {
+        "description": "The time slot's start date and time.",
+        "name": "startDate",
+        "type": "DateTime!"
+      },
+      {
+        "description": "The time slot's end date and time.",
+        "name": "endDate",
+        "type": "DateTime!"
+      },
+      {
+        "description": "The time slot's IANA time zone, for example America/Edmonton: the one the checkout sent, or the tenant's when it sent none.",
+        "name": "timezone",
+        "type": "String!"
+      }
+    ],
+    "name": "OrderAppointment"
   },
   {
     "description": "An order attribution profile for tracking order sources.",
@@ -24712,7 +25121,7 @@
             "type": "PaymentMethodsFilter"
           }
         ],
-        "description": "Query a paginated list of payment methods. The arguments 'first' and 'last' are mutually exclusive; only one of them can be set at a time. The same applies to 'after' and 'before'.\n\n**Note: Selecting `totalCount` on this field adds 1000 to the query's rate limit cost.**",
+        "description": "Query a paginated list of payment methods. A payment method that was not saved, used for a single recorded payment, is not listed: read it through its payment. The arguments 'first' and 'last' are mutually exclusive; only one of them can be set at a time. The same applies to 'after' and 'before'.\n\n**Note: Selecting `totalCount` on this field adds 1000 to the query's rate limit cost.**",
         "name": "paymentMethods",
         "type": "PaymentMethodConnection!"
       },
@@ -24764,6 +25173,33 @@
         "description": "Query a paginated list of billing subscriptions. The arguments 'first' and 'last' are mutually exclusive; only one of them can be set at a time. The same applies to 'after' and 'before'.\n\n**Note: Selecting `totalCount` on this field adds 1000 to the query's rate limit cost.**",
         "name": "billingSubscriptions",
         "type": "BillingSubscriptionConnection!"
+      },
+      {
+        "args": [
+          {
+            "description": "Returns the elements that come before the specified cursor.",
+            "name": "before",
+            "type": "String"
+          },
+          {
+            "description": "Returns the elements that come after the specified cursor.",
+            "name": "after",
+            "type": "String"
+          },
+          {
+            "description": "Returns up to the first 'n' elements from the list, at most 1000.",
+            "name": "first",
+            "type": "Int"
+          },
+          {
+            "description": "Returns up to the last 'n' elements from the list, at most 1000.",
+            "name": "last",
+            "type": "Int"
+          }
+        ],
+        "description": "Query a paginated list of tax classifications. The arguments 'first' and 'last' are mutually exclusive; only one of them can be set at a time. The same applies to 'after' and 'before'.\n\n**Note: This field has a maximum page size of 1000 items, with a default of 10 items.**",
+        "name": "taxClassifications",
+        "type": "TaxClassificationConnection!"
       },
       {
         "args": [
@@ -25395,6 +25831,18 @@
         "description": "Query to get all inventory model categories.",
         "name": "inventoryModelCategories",
         "type": "InventoryModelCategoryConnection!"
+      },
+      {
+        "args": [
+          {
+            "description": "The job's unique ID.",
+            "name": "id",
+            "type": "GlobalID!"
+          }
+        ],
+        "description": "Query a job of an inventory model transfer by its ID, either a validation or a transfer. Fails with INVENTORY_MODEL_TRANSFER_JOB_NOT_FOUND when no such job exists for the current tenant.",
+        "name": "inventoryModelTransferJob",
+        "type": "InventoryModelTransferJob"
       },
       {
         "args": [
@@ -27212,6 +27660,67 @@
       {
         "args": [
           {
+            "description": "The temporary attribute override's unique ID.",
+            "name": "id",
+            "type": "GlobalID!"
+          }
+        ],
+        "description": "Query a temporary attribute override by unique ID.",
+        "name": "technicianAttributeOverride",
+        "type": "TechnicianAttributeOverride"
+      },
+      {
+        "args": [
+          {
+            "description": "The temporary attribute override's readable ID.",
+            "name": "readableId",
+            "type": "Int!"
+          }
+        ],
+        "description": "Query a temporary attribute override by readable ID.",
+        "name": "technicianAttributeOverrideByReadableId",
+        "type": "TechnicianAttributeOverride"
+      },
+      {
+        "args": [
+          {
+            "description": "Return up to the first `n` temporary attribute overrides from the list.",
+            "name": "first",
+            "type": "Int"
+          },
+          {
+            "description": "Returns up to the last `n` temporary attribute overrides from the list.",
+            "name": "last",
+            "type": "Int"
+          },
+          {
+            "description": "Returns the temporary attribute overrides that come after the specified cursor.",
+            "name": "after",
+            "type": "String"
+          },
+          {
+            "description": "Returns the temporary attribute overrides that come before the specified cursor.",
+            "name": "before",
+            "type": "String"
+          },
+          {
+            "description": "Orders the results by the given fields. Defaults to ascending status: active, then upcoming, then expired.",
+            "name": "orderBy",
+            "type": "[TechnicianAttributeOverrideOrderBy!]"
+          },
+          {
+            "description": "Filters the results.",
+            "name": "filter",
+            "type": "TechnicianAttributeOverrideFilter"
+          }
+        ],
+        "description": "Query the temporary attribute overrides. The arguments `first` and `last` are mutually exclusive; only one of them can be set at a time. The same applies to `after` and `before`.",
+        "name": "technicianAttributeOverrides",
+        "type": "TechnicianAttributeOverrideConnection!"
+      },
+      {
+        "args": [
+          {
             "description": "The schedule template's unique ID.",
             "name": "id",
             "type": "GlobalID!"
@@ -28139,17 +28648,17 @@
     "name": "SendCommunicationResult"
   },
   {
-    "description": "An expected outbound generation admission error.",
+    "description": "The sendNausicaaMessage mutation's expected error.",
     "fields": [
-      {
-        "description": "The error's code.",
-        "name": "code",
-        "type": "SendNausicaaMessageErrorCode!"
-      },
       {
         "description": "The error's message.",
         "name": "message",
         "type": "String!"
+      },
+      {
+        "description": "The error's code.",
+        "name": "code",
+        "type": "SendNausicaaMessageErrorCode!"
       }
     ],
     "name": "SendNausicaaMessageError"
@@ -28416,6 +28925,70 @@
       }
     ],
     "name": "StartCreateGeofenceJobResult"
+  },
+  {
+    "description": "The startInventoryModelTransfer mutation's expected error.",
+    "fields": [
+      {
+        "description": "The error's message.",
+        "name": "message",
+        "type": "String!"
+      },
+      {
+        "description": "The error's code.",
+        "name": "code",
+        "type": "StartInventoryModelTransferErrorCode!"
+      }
+    ],
+    "name": "StartInventoryModelTransferError"
+  },
+  {
+    "description": "The startInventoryModelTransfer mutation's result.",
+    "fields": [
+      {
+        "description": "The transfer job, null if the mutation failed. Poll it with the inventoryModelTransferJob query. It is the original job of the validation, so its status can already be FAILED: read its errorCode for the reason.",
+        "name": "inventoryModelTransferJob",
+        "type": "InventoryModelTransferJob"
+      },
+      {
+        "description": "The expected errors that occurred.",
+        "name": "errors",
+        "type": "[StartInventoryModelTransferError!]"
+      }
+    ],
+    "name": "StartInventoryModelTransferResult"
+  },
+  {
+    "description": "The startInventoryModelTransferValidation mutation's expected error.",
+    "fields": [
+      {
+        "description": "The error's message.",
+        "name": "message",
+        "type": "String!"
+      },
+      {
+        "description": "The error's code.",
+        "name": "code",
+        "type": "StartInventoryModelTransferValidationErrorCode!"
+      }
+    ],
+    "name": "StartInventoryModelTransferValidationError"
+  },
+  {
+    "description": "The startInventoryModelTransferValidation mutation's result.",
+    "fields": [
+      {
+        "description": "The started validation job, null if the mutation failed. Poll it with the inventoryModelTransferJob query.",
+        "name": "inventoryModelTransferJob",
+        "type": "InventoryModelTransferJob"
+      },
+      {
+        "description": "The expected errors that occurred.",
+        "name": "errors",
+        "type": "[StartInventoryModelTransferValidationError!]"
+      }
+    ],
+    "name": "StartInventoryModelTransferValidationResult"
   },
   {
     "description": "The result of a starting a product availability job.",
@@ -28808,7 +29381,7 @@
         "type": "GlobalID!"
       },
       {
-        "description": "The tax classification's avalara tax classification.",
+        "description": "The tax classification's Avalara tax classification.",
         "name": "avalaraTaxClassification",
         "type": "AvalaraTaxClassification"
       }
@@ -29578,6 +30151,55 @@
         "type": "CoverageAreaConnection!"
       },
       {
+        "args": [
+          {
+            "description": "Return up to the first `n` temporary attribute overrides from the list.",
+            "name": "first",
+            "type": "Int"
+          },
+          {
+            "description": "Returns up to the last `n` temporary attribute overrides from the list.",
+            "name": "last",
+            "type": "Int"
+          },
+          {
+            "description": "Returns the temporary attribute overrides that come after the specified cursor.",
+            "name": "after",
+            "type": "String"
+          },
+          {
+            "description": "Returns the temporary attribute overrides that come before the specified cursor.",
+            "name": "before",
+            "type": "String"
+          },
+          {
+            "description": "Orders the results by the given fields. Defaults to ascending status: active, then upcoming, then expired.",
+            "name": "orderBy",
+            "type": "[TechnicianAttributeOverrideOrderBy!]"
+          },
+          {
+            "description": "Filters the results.",
+            "name": "filter",
+            "type": "TechnicianAttributeOverrideFilter"
+          }
+        ],
+        "description": "The technician's temporary attribute overrides. The arguments `first` and `last` are mutually exclusive; only one of them can be set at a time. The same applies to `after` and `before`.",
+        "name": "attributeOverrides",
+        "type": "TechnicianAttributeOverrideConnection!"
+      },
+      {
+        "args": [
+          {
+            "description": "The date to resolve the technician's attributes for.",
+            "name": "date",
+            "type": "WorkforceCalendarDate!"
+          }
+        ],
+        "description": "The technician's attribute values in effect on a given date, after any temporary attribute overrides. Unlike `location` and `coverageAreas`, which always describe the technician's permanent attributes.",
+        "name": "effectiveAttributes",
+        "type": "TechnicianEffectiveAttributes"
+      },
+      {
         "description": "The technician's last known device position.",
         "name": "latestPosition",
         "type": "DeviceLocation"
@@ -29624,6 +30246,195 @@
       "Taggable"
     ],
     "name": "Technician"
+  },
+  {
+    "description": "Represents a temporary replacement of one of a technician's attributes over a date range, after which the technician reverts to their permanent attribute.",
+    "fields": [
+      {
+        "description": "The temporary attribute override's unique ID.",
+        "name": "id",
+        "type": "GlobalID!"
+      },
+      {
+        "description": "The temporary attribute override's readable ID.",
+        "name": "readableId",
+        "type": "Int!"
+      },
+      {
+        "description": "The temporary attribute override's name.",
+        "name": "name",
+        "type": "String!"
+      },
+      {
+        "description": "The temporary attribute override's description, explaining why it exists. Null when none was given.",
+        "name": "description",
+        "type": "String"
+      },
+      {
+        "description": "The temporary attribute override's attribute types. An override replaces at least one of the technician's attributes, in any combination.",
+        "name": "attributeTypes",
+        "type": "[TechnicianAttributeType!]!"
+      },
+      {
+        "description": "The temporary attribute override's first day, inclusive.",
+        "name": "startDate",
+        "type": "WorkforceCalendarDate!"
+      },
+      {
+        "description": "The temporary attribute override's last day, inclusive.",
+        "name": "endDate",
+        "type": "WorkforceCalendarDate!"
+      },
+      {
+        "description": "The temporary attribute override's base location. Null unless BASE_LOCATION is among the attribute types.",
+        "name": "baseLocation",
+        "type": "TechnicianAttributeOverrideBaseLocation"
+      },
+      {
+        "args": [
+          {
+            "description": "Return up to the first `n` coverage areas from the list.",
+            "name": "first",
+            "type": "Int"
+          },
+          {
+            "description": "Returns up to the last `n` coverage areas from the list.",
+            "name": "last",
+            "type": "Int"
+          },
+          {
+            "description": "Returns the coverage areas that come after the specified cursor.",
+            "name": "after",
+            "type": "String"
+          },
+          {
+            "description": "Returns the coverage areas that come before the specified cursor.",
+            "name": "before",
+            "type": "String"
+          }
+        ],
+        "description": "The temporary attribute override's coverage areas. Empty unless COVERAGE_AREA is among the attribute types. The arguments `first` and `last` are mutually exclusive; only one of them can be set at a time. The same applies to `after` and `before`.",
+        "name": "coverageAreas",
+        "type": "CoverageAreaConnection!"
+      },
+      {
+        "args": [
+          {
+            "description": "Return up to the first `n` technicians from the list.",
+            "name": "first",
+            "type": "Int"
+          },
+          {
+            "description": "Returns up to the last `n` technicians from the list.",
+            "name": "last",
+            "type": "Int"
+          },
+          {
+            "description": "Returns the technicians that come after the specified cursor.",
+            "name": "after",
+            "type": "String"
+          },
+          {
+            "description": "Returns the technicians that come before the specified cursor.",
+            "name": "before",
+            "type": "String"
+          },
+          {
+            "description": "Orders the results by the given fields. Defaults to ascending first name, then ascending last name.",
+            "name": "orderBy",
+            "type": "[TechnicianOrderBy!]"
+          }
+        ],
+        "description": "The temporary attribute override's technicians, whose attribute it replaces for its duration. The arguments `first` and `last` are mutually exclusive; only one of them can be set at a time. The same applies to `after` and `before`.",
+        "name": "technicians",
+        "type": "TechnicianConnection!"
+      },
+      {
+        "description": "The temporary attribute override's creation date and time.",
+        "name": "createdAt",
+        "type": "DateTime!"
+      },
+      {
+        "description": "The temporary attribute override's last update date and time.",
+        "name": "updatedAt",
+        "type": "DateTime!"
+      }
+    ],
+    "name": "TechnicianAttributeOverride"
+  },
+  {
+    "description": "The base location a temporary attribute override applies for its duration.",
+    "fields": [
+      {
+        "description": "The base location override's start location, which the technician's day starts from.",
+        "name": "startLocation",
+        "type": "WorkforceLocation!"
+      }
+    ],
+    "name": "TechnicianAttributeOverrideBaseLocation"
+  },
+  {
+    "description": "Detail for ATTRIBUTE_OVERRIDE_OVERLAP: which technician is already covered, for which attribute, and by which override.",
+    "fields": [
+      {
+        "description": "The conflict's technician, who already has an override of this attribute on one or more of these dates.",
+        "name": "technician",
+        "type": "Technician!"
+      },
+      {
+        "description": "The conflict's attribute type. An override that replaces several attributes can be blocked on one of them while the others are free.",
+        "name": "attributeType",
+        "type": "TechnicianAttributeType!"
+      },
+      {
+        "description": "The conflict's existing override, which blocks the write.",
+        "name": "conflictingOverride",
+        "type": "TechnicianAttributeOverride!"
+      }
+    ],
+    "name": "TechnicianAttributeOverrideConflictPayload"
+  },
+  {
+    "description": "To paginate through multiple temporary attribute overrides.",
+    "fields": [
+      {
+        "description": "Current page's edges.",
+        "name": "edges",
+        "type": "[TechnicianAttributeOverrideEdge!]!"
+      },
+      {
+        "description": "Current page's temporary attribute overrides.",
+        "name": "nodes",
+        "type": "[TechnicianAttributeOverride!]!"
+      },
+      {
+        "description": "Current page's information.",
+        "name": "pageInfo",
+        "type": "PageInfo!"
+      },
+      {
+        "description": "Total count of temporary attribute overrides.",
+        "name": "totalCount",
+        "type": "Int!"
+      }
+    ],
+    "name": "TechnicianAttributeOverrideConnection"
+  },
+  {
+    "description": "Contains a temporary attribute override and the current edge's cursor.",
+    "fields": [
+      {
+        "description": "The current edge's cursor.",
+        "name": "cursor",
+        "type": "String!"
+      },
+      {
+        "description": "The temporary attribute override.",
+        "name": "node",
+        "type": "TechnicianAttributeOverride!"
+      }
+    ],
+    "name": "TechnicianAttributeOverrideEdge"
   },
   {
     "description": "Contains technician availability analytics data.",
@@ -29693,6 +30504,65 @@
       }
     ],
     "name": "TechnicianEdge"
+  },
+  {
+    "description": "Represents where one of a technician's effective attributes came from, when it did not come from their permanent attributes.",
+    "fields": [
+      {
+        "description": "The effective attribute source's attribute type.",
+        "name": "attributeType",
+        "type": "TechnicianAttributeType!"
+      },
+      {
+        "description": "The effective attribute source's temporary attribute override. Null when the override is outside the caller's scope.",
+        "name": "override",
+        "type": "TechnicianAttributeOverride"
+      }
+    ],
+    "name": "TechnicianEffectiveAttributeSource"
+  },
+  {
+    "description": "Represents the attribute values a technician works under on one calendar date, after any temporary attribute override that covers it.",
+    "fields": [
+      {
+        "description": "The technician's effective start location, which their day starts from. Null when neither the technician nor an override supplies one.",
+        "name": "startLocation",
+        "type": "WorkforceLocation"
+      },
+      {
+        "args": [
+          {
+            "description": "Return up to the first `n` coverage areas from the list.",
+            "name": "first",
+            "type": "Int"
+          },
+          {
+            "description": "Returns up to the last `n` coverage areas from the list.",
+            "name": "last",
+            "type": "Int"
+          },
+          {
+            "description": "Returns the coverage areas that come after the specified cursor.",
+            "name": "after",
+            "type": "String"
+          },
+          {
+            "description": "Returns the coverage areas that come before the specified cursor.",
+            "name": "before",
+            "type": "String"
+          }
+        ],
+        "description": "The technician's effective coverage areas. The arguments `first` and `last` are mutually exclusive; only one of them can be set at a time. The same applies to `after` and `before`.",
+        "name": "coverageAreas",
+        "type": "CoverageAreaConnection!"
+      },
+      {
+        "description": "The technician's attributes supplied by a temporary attribute override rather than by their permanent attributes. Empty when the permanent attributes are in force.",
+        "name": "overriddenBy",
+        "type": "[TechnicianEffectiveAttributeSource!]!"
+      }
+    ],
+    "name": "TechnicianEffectiveAttributes"
   },
   {
     "description": "Represents a team of technicians.",
@@ -34277,6 +35147,43 @@
     "name": "UpdateTaxExemptionsResult"
   },
   {
+    "description": "An updateTechnicianAttributeOverride mutation's expected error.",
+    "fields": [
+      {
+        "description": "The error's message.",
+        "name": "message",
+        "type": "String!"
+      },
+      {
+        "description": "The error's code.",
+        "name": "code",
+        "type": "UpdateTechnicianAttributeOverrideErrorCode!"
+      },
+      {
+        "description": "Typed detail for the error; shape depends on the code. Null for codes that carry no data.",
+        "name": "payload",
+        "type": "UpdateTechnicianAttributeOverrideErrorPayload"
+      }
+    ],
+    "name": "UpdateTechnicianAttributeOverrideError"
+  },
+  {
+    "description": "The updateTechnicianAttributeOverride mutation's result.",
+    "fields": [
+      {
+        "description": "The updated temporary attribute override.",
+        "name": "technicianAttributeOverride",
+        "type": "TechnicianAttributeOverride"
+      },
+      {
+        "description": "The expected errors that occurred.",
+        "name": "errors",
+        "type": "[UpdateTechnicianAttributeOverrideError!]"
+      }
+    ],
+    "name": "UpdateTechnicianAttributeOverrideResult"
+  },
+  {
     "description": "An updateTechnician mutation's expected error.",
     "fields": [
       {
@@ -36887,12 +37794,12 @@
         "type": "Int!"
       },
       {
-        "description": "The number of times the workflow has been executed.",
+        "description": "The number of times the workflow has been executed, test executions excluded.",
         "name": "executionCount",
         "type": "Int!"
       },
       {
-        "description": "The workflow's last execution date.",
+        "description": "The workflow's last execution date, test executions excluded. Null when the workflow has no execution other than tests.",
         "name": "lastExecutionDate",
         "type": "DateTime"
       },

@@ -53,7 +53,8 @@
     "description": "Typed detail accompanying an assignTechnicianToWorkOrder error. The concrete type depends on the error code.",
     "name": "AssignTechnicianToWorkOrderErrorPayload",
     "possibleTypes": [
-      "AssignTechnicianToWorkOrderNoAvailableTimeSlotsErrorPayload"
+      "AssignTechnicianToWorkOrderNoAvailableTimeSlotsErrorPayload",
+      "AssignTechnicianToWorkOrderTechnicianLacksWorkOrderTagsErrorPayload"
     ]
   },
   {
@@ -98,6 +99,13 @@
     ]
   },
   {
+    "description": "Typed detail accompanying a createTechnicianAttributeOverride error. The concrete type depends on the error code.",
+    "name": "CreateTechnicianAttributeOverrideErrorPayload",
+    "possibleTypes": [
+      "TechnicianAttributeOverrideConflictPayload"
+    ]
+  },
+  {
     "description": "A target entity that a custom object reference field can point to.",
     "name": "CustomObjectReferenceTarget",
     "possibleTypes": [
@@ -120,7 +128,8 @@
       "TagValue",
       "Product",
       "ProductVersion",
-      "InventoryModel"
+      "InventoryModel",
+      "CoverageArea"
     ]
   },
   {
@@ -259,6 +268,13 @@
       "UpdateAddressesInputError",
       "UpdateAddressInputError",
       "AddressCustomFieldError"
+    ]
+  },
+  {
+    "description": "Typed detail accompanying an updateTechnicianAttributeOverride error. The concrete type depends on the error code.",
+    "name": "UpdateTechnicianAttributeOverrideErrorPayload",
+    "possibleTypes": [
+      "TechnicianAttributeOverrideConflictPayload"
     ]
   },
   {
