@@ -14197,6 +14197,11 @@
         "type": "String!"
       },
       {
+        "description": "The inventory location's type. It applies to items assigned directly to the location. Items in a zone follow the zone's type.",
+        "name": "type",
+        "type": "InventoryLocationType!"
+      },
+      {
         "args": [
           {
             "description": "Returns up to the first `n` elements from the list.",
