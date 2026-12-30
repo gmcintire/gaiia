@@ -321,7 +321,7 @@
         "name": "INVALID_IP_BLOCK"
       },
       {
-        "description": "The IP block already exists for the network site.",
+        "description": "The IP block already exists on the network site, or on another network site while the IP prefix uniqueness setting is on.",
         "name": "BLOCK_ALREADY_EXISTS"
       },
       {
@@ -6110,6 +6110,20 @@
     ]
   },
   {
+    "description": "The different types of inventory locations.",
+    "name": "InventoryLocationType",
+    "values": [
+      {
+        "description": "Items assigned directly to the location are available.",
+        "name": "AVAILABLE"
+      },
+      {
+        "description": "Items assigned directly to the location are unavailable.",
+        "name": "UNAVAILABLE"
+      }
+    ]
+  },
+  {
     "description": "Possible values for inventory model category types.",
     "name": "InventoryModelCategoryType",
     "values": [
@@ -10405,7 +10419,7 @@
         "name": "INVALID_IP_BLOCK"
       },
       {
-        "description": "The IP block already exists for the network site.",
+        "description": "The IP block already exists on the network site, or on another network site while the IP prefix uniqueness setting is on.",
         "name": "BLOCK_ALREADY_EXISTS"
       },
       {

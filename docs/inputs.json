@@ -4504,6 +4504,11 @@
         "type": "String!"
       },
       {
+        "description": "The inventory location's type. Defaults to AVAILABLE.",
+        "name": "type",
+        "type": "InventoryLocationType"
+      },
+      {
         "description": "The users assigned to this inventory location.",
         "name": "assignedUserIds",
         "type": "[GlobalID!]"
@@ -12658,6 +12663,11 @@
         "type": "String"
       },
       {
+        "description": "The inventory location's type (not nullable). Omit to leave unchanged. It does not change the type of the location's zones.",
+        "name": "type",
+        "type": "InventoryLocationType"
+      },
+      {
         "description": "The users assigned to this inventory location. Omit or set to null to leave unchanged; provide a list, including an empty one, to replace the full set of assigned users.",
         "name": "assignedUserIds",
         "type": "[GlobalID!]"
@@ -12747,12 +12757,12 @@
     "description": "The updateNetworkSiteIpBlock mutation's input.",
     "fields": [
       {
-        "description": "The IP block.",
+        "description": "The new IP block, in CIDR notation. Null or omitted keeps the current one. Give the block, the description, or both.",
         "name": "block",
         "type": "String"
       },
       {
-        "description": "The description of the IP block.",
+        "description": "The new description of the IP block. Null or omitted keeps the current one. Give the block, the description, or both.",
         "name": "description",
         "type": "String"
       }
